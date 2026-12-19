@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { RegistrationWizard } from "@/components/registration-wizard";
 
 export const metadata: Metadata = {
-  title: "Đăng ký Studio Platform",
-  description: "Landing page đăng ký website subdomain, trang quản trị và hệ thống chọn ảnh trực tuyến cho studio.",
+  title: "Decaz Agency OS — Khởi tạo Website & Hệ điều hành Studio",
+  description: "Đăng ký website thương hiệu, trang quản trị CMS và hệ thống chọn ảnh trực tuyến dành riêng cho studio ảnh.",
 };
 
 export default function StudioRegistrationLandingPage() { return <RegistrationWizard />; }
