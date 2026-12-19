@@ -321,7 +321,7 @@ export function TloraCmsEditor({
             <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">Chọn lĩnh vực để sửa</p>
             <p className="mt-2 text-xs leading-5 text-[#8c8174]">Mở thẳng nội dung từng lĩnh vực trong Live Preview, không cần click vào khung hình.</p>
             <div className="mt-3 grid gap-2">
-              {["Decaz Agency", "TL Production", "TL Academy"].map((label, index) => <button key={label} type="button" onClick={() => selectEcosystemBranch(index)} className="flex min-h-10 items-center justify-between rounded-md border border-white/10 px-3 text-left text-xs font-bold text-[#cbc0b0] hover:border-[#d8b766] hover:text-white">{label}<ArrowRight size={14} /></button>)}
+              {["Decaz Agency", "Decaz Media", "Decaz Academy"].map((label, index) => <button key={label} type="button" onClick={() => selectEcosystemBranch(index)} className="flex min-h-10 items-center justify-between rounded-md border border-white/10 px-3 text-left text-xs font-bold text-[#cbc0b0] hover:border-[#d8b766] hover:text-white">{label}<ArrowRight size={14} /></button>)}
             </div>
           </div>}
           <div className="flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">

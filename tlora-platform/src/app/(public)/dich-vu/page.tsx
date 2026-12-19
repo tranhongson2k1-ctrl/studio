@@ -8,8 +8,8 @@ import { getPublishedTloraPageMeta, getPublishedTloraSection } from "@/repositor
 export async function generateMetadata(): Promise<Metadata> {
   const meta = await getPublishedTloraPageMeta("services");
   return buildTloraPageMetadata(meta, "/dich-vu", {
-    title: "Hệ sinh thái TL | Media, Studio & Academy",
-    description: "TL Media, Decaz Agency và TL Academy — sản xuất hình ảnh, sáng tạo concept và đào tạo nhiếp ảnh.",
+    title: "Dịch vụ Decaz Agency | Media, Studio & Academy",
+    description: "Decaz Media, Decaz Agency và Decaz Academy — sản xuất hình ảnh, sáng tạo concept và đào tạo nhiếp ảnh.",
   });
 }
 
@@ -86,8 +86,8 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
     <div className="home-luxury overflow-hidden">
       <HomeCinematic />
       <TlEcosystemExperience
-        eyebrow={text("ecosystemPage.eyebrow", "TL CREATIVE GROUP")}
-        title={text("ecosystemPage.title", "HỆ SINH THÁI TL")}
+        eyebrow={text("ecosystemPage.eyebrow", "DECAZ CREATIVE GROUP")}
+        title={text("ecosystemPage.title", "DỊCH VỤ DECAZ AGENCY")}
         branches={branches}
         initialIndex={initialIndex}
       />

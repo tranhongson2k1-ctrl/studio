@@ -221,12 +221,12 @@ function ContactDock({ contact }: { contact?: SiteContact }) {
 
 function EcosystemFooterLinks({ home = false }: { home?: boolean }) {
   return (
-    <nav aria-label="Hệ sinh thái TL" className={home ? "text-sm leading-7" : "text-sm text-zinc-400"}>
-      <p className={home ? "home-eyebrow" : "font-semibold text-white"}>HỆ SINH THÁI TL</p>
+    <nav aria-label="Dịch vụ Decaz Agency" className={home ? "text-sm leading-7" : "text-sm text-zinc-400"}>
+      <p className={home ? "home-eyebrow" : "font-semibold text-white"}>DỊCH VỤ</p>
       <div className="mt-3 flex flex-col items-start gap-1">
-        <Link href="/dich-vu?linh-vuc=media" className="transition hover:text-[#f3d88e]">TL Media</Link>
+        <Link href="/dich-vu?linh-vuc=media" className="transition hover:text-[#f3d88e]">Decaz Media</Link>
         <Link href="/dich-vu?linh-vuc=studio" className="transition hover:text-[#f3d88e]">Decaz Agency</Link>
-        <Link href="/dich-vu?linh-vuc=academy" className="transition hover:text-[#f3d88e]">TL Academy</Link>
+        <Link href="/dich-vu?linh-vuc=academy" className="transition hover:text-[#f3d88e]">Decaz Academy</Link>
       </div>
     </nav>
   );

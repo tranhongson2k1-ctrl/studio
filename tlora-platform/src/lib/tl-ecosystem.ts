@@ -1,6 +1,6 @@
 export const tlEcosystemBranches = [
   {
-    name: "TL Media",
+    name: "Decaz Media",
     label: "Media Production",
     description: "Ghi lại những sự kiện và khoảnh khắc có quy mô.",
     image: "/concept/concept-07.webp",
@@ -16,7 +16,7 @@ export const tlEcosystemBranches = [
     services: ["Studio", "Ngoại cảnh", "Concept", "Beauty", "Fashion"],
   },
   {
-    name: "TL Academy",
+    name: "Decaz Academy",
     label: "Photography Education",
     description: "Biến kinh nghiệm thực chiến thành kỹ năng sáng tạo.",
     image: "/concept/concept-14.webp",

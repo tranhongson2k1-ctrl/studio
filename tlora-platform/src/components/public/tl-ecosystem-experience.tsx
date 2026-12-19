@@ -312,7 +312,7 @@ export function TlEcosystemExperience({ eyebrow, title, branches, initialIndex =
           <div
             className="tl-ecosystem-orbit relative -mx-5 mt-2 h-[270px] touch-pan-y select-none overflow-hidden sm:-mx-8 sm:h-[292px] lg:mx-0 lg:h-[310px]"
             role="region"
-            aria-label="Chọn lĩnh vực trong hệ sinh thái TL"
+            aria-label="Chọn lĩnh vực dịch vụ Decaz Agency"
             tabIndex={0}
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
