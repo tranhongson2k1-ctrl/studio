@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const meta = await getPublishedTloraPageMeta("services");
   return buildTloraPageMetadata(meta, "/dich-vu", {
     title: "Hệ sinh thái TL | Media, Studio & Academy",
-    description: "TL Media, TLORA Studio và TL Academy — sản xuất hình ảnh, sáng tạo concept và đào tạo nhiếp ảnh.",
+    description: "TL Media, Decaz Agency và TL Academy — sản xuất hình ảnh, sáng tạo concept và đào tạo nhiếp ảnh.",
   });
 }
 

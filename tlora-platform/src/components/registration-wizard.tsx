@@ -43,7 +43,7 @@ const features = [
 ];
 
 const workflow = [
-  { n: "01", title: "Import ảnh từ thẻ nhớ",      sub: "Kết nối thẻ SD hoặc folder, TLORA tự nhận diện và import toàn bộ ảnh vào job tương ứng." },
+  { n: "01", title: "Import ảnh từ thẻ nhớ",      sub: "Kết nối thẻ SD hoặc folder, Decaz Agency tự nhận diện và import toàn bộ ảnh vào job tương ứng." },
   { n: "02", title: "Tách RAW / JPG tự động",     sub: "Hệ thống phân loại thông minh: RAW cho retouch, JPG preview cho khách chọn ngay lập tức." },
   { n: "03", title: "Upload & Sync Drive",         sub: "Ảnh được đồng bộ lên Drive theo cấu trúc chuẩn của studio — không cần thao tác thủ công." },
   { n: "04", title: "Khách chọn ảnh trên Portal", sub: "Khách nhận link portal riêng, xem ảnh đẹp, chọn và đánh dấu yêu thích trực tiếp trên web." },
@@ -52,11 +52,11 @@ const workflow = [
 ];
 
 const faqs = [
-  { q: "TLORA Studio OS có thể dùng thử miễn phí không?",               a: "Gói Starter hoàn toàn miễn phí vĩnh viễn cho 5 jobs/tháng. Gói Studio và Pro có 14 ngày dùng thử không cần thẻ tín dụng." },
-  { q: "Drive Sync hoạt động với Google Drive và OneDrive không?",       a: "Hiện tại TLORA hỗ trợ Google Drive đầy đủ. OneDrive và Dropbox đang được phát triển và sẽ ra mắt trong Q3 2025." },
+  { q: "Decaz Agency OS có thể dùng thử miễn phí không?",               a: "Gói Starter hoàn toàn miễn phí vĩnh viễn cho 5 jobs/tháng. Gói Studio và Pro có 14 ngày dùng thử không cần thẻ tín dụng." },
+  { q: "Drive Sync hoạt động với Google Drive và OneDrive không?",       a: "Hiện tại Decaz Agency hỗ trợ Google Drive đầy đủ. OneDrive và Dropbox đang được phát triển và sẽ ra mắt trong Q3 2025." },
   { q: "Khách hàng có cần tạo tài khoản để dùng Client Portal không?",  a: "Không. Khách hàng chỉ cần nhận link duy nhất từ bạn gửi. Không cần đăng ký, không cần app, xem trực tiếp trên trình duyệt bất kỳ thiết bị nào." },
   { q: "Website Builder hỗ trợ custom domain không?",                    a: "Có, từ gói MEDIUM trở lên bạn có thể kết nối custom domain. Gói BASIC sẽ dùng subdomain dạng yourstudio.tlgroup.site." },
-  { q: "Dữ liệu ảnh của tôi có an toàn không?",                         a: "TLORA không lưu trữ file ảnh gốc — chỉ đồng bộ metadata và thumbnail. Ảnh gốc luôn nằm trên Drive của bạn, bạn có toàn quyền kiểm soát." },
+  { q: "Dữ liệu ảnh của tôi có an toàn không?",                         a: "Decaz Agency không lưu trữ file ảnh gốc — chỉ đồng bộ metadata và thumbnail. Ảnh gốc luôn nằm trên Drive của bạn, bạn có toàn quyền kiểm soát." },
   { q: "Tôi có thể hủy bất kỳ lúc nào không?",                          a: "Hoàn toàn có thể. Không có hợp đồng ràng buộc. Hủy bất kỳ lúc nào, dữ liệu được giữ 30 ngày để bạn export ra nếu cần." },
 ];
 
@@ -343,7 +343,7 @@ export function RegistrationWizard() {
                   <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#FF5F57" }} />
                   <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#FFBD2E" }} />
                   <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#28C840" }} />
-                    <span style={{ marginLeft: "auto", fontSize: ".7rem", color: "#8c8174", fontFamily: "var(--font-code), monospace" }}>TLORA Studio OS · Dashboard</span>
+                    <span style={{ marginLeft: "auto", fontSize: ".7rem", color: "#8c8174", fontFamily: "var(--font-code), monospace" }}>Decaz Agency OS · Dashboard</span>
                 </div>
                 {/* Stats */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: ".5rem", marginBottom: ".875rem" }}>
@@ -412,7 +412,7 @@ export function RegistrationWizard() {
             <Eyebrow center>Giải pháp</Eyebrow>
             <h2 style={{ fontSize: "clamp(1.875rem,4.5vw,3rem)", fontWeight: 800, letterSpacing: "-.035em", lineHeight: 1.1, margin: ".75rem auto 1rem", color: "#f4ece0", maxWidth: "22ch" }}>Mọi thứ một Studio cần, trong một nền tảng</h2>
             <div style={{ width: 40, height: 2, background: "#c99a5e", borderRadius: 99, margin: "1rem auto" }} />
-            <p style={{ color: "#cbc0b0", fontSize: "1rem", lineHeight: 1.75, maxWidth: "52ch", margin: "0 auto" }}>TLORA Studio OS tích hợp toàn bộ quy trình vào một hệ thống thống nhất, thông minh và đẹp.</p>
+            <p style={{ color: "#cbc0b0", fontSize: "1rem", lineHeight: 1.75, maxWidth: "52ch", margin: "0 auto" }}>Decaz Agency OS tích hợp toàn bộ quy trình vào một hệ thống thống nhất, thông minh và đẹp.</p>
           </RevealDiv>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem" }}>
             {features.map((f, i) => (
@@ -439,7 +439,7 @@ export function RegistrationWizard() {
             <Eyebrow>Quy trình</Eyebrow>
             <h2 style={{ fontSize: "clamp(1.875rem,4.5vw,3rem)", fontWeight: 800, letterSpacing: "-.035em", lineHeight: 1.1, margin: ".75rem 0 1rem", color: "#f4ece0" }}>Từ thẻ nhớ đến<br />bàn giao khách hàng</h2>
             <div style={{ width: 40, height: 2, background: "#c99a5e", borderRadius: 99, margin: "1rem 0" }} />
-            <p style={{ color: "#cbc0b0", fontSize: "1rem", lineHeight: 1.75, maxWidth: "44ch" }}>TLORA tự động hóa từng bước, giúp bạn tập trung vào chụp ảnh — không phải vào quản lý thủ công.</p>
+            <p style={{ color: "#cbc0b0", fontSize: "1rem", lineHeight: 1.75, maxWidth: "44ch" }}>Decaz Agency tự động hóa từng bước, giúp bạn tập trung vào chụp ảnh — không phải vào quản lý thủ công.</p>
           </RevealDiv>
           <div style={{ position: "relative" }}>
             <div style={{ position: "absolute", left: "1.375rem", top: 0, bottom: 0, width: 1, background: "linear-gradient(180deg,rgba(201,154,94,0.6),rgba(201,154,94,0.1),transparent)", zIndex: 0 }} />
@@ -772,7 +772,7 @@ export function RegistrationWizard() {
             <h2 style={{ fontSize: "clamp(1.875rem,3.5vw,2.5rem)", fontWeight: 800, letterSpacing: "-.035em", lineHeight: 1.15, margin: ".75rem 0 1rem", color: "#f4ece0" }}>Câu hỏi<br />thường gặp</h2>
             <div style={{ width: 40, height: 2, background: "#c99a5e", borderRadius: 99, margin: "1rem 0 1.25rem" }} />
             <p style={{ fontSize: ".875rem", color: "#8c8174", lineHeight: 1.75, maxWidth: "28ch" }}>Chưa tìm thấy câu trả lời? Liên hệ chúng tôi qua email hoặc số điện thoại.</p>
-            <a href="mailto:hello@tlorastudio.vn" className="tl-btn-ghost" style={{ display: "inline-flex", marginTop: "1.5rem", fontSize: ".8125rem" }}>Gửi email hỗ trợ</a>
+            <a href="mailto:contact@decazagency.vn" className="tl-btn-ghost" style={{ display: "inline-flex", marginTop: "1.5rem", fontSize: ".8125rem" }}>Gửi email hỗ trợ</a>
           </RevealDiv>
           {/* Right: accordion */}
           <RevealDiv style={{ transitionDelay: ".12s" }}>
@@ -805,7 +805,7 @@ export function RegistrationWizard() {
           <h2 style={{ fontSize: "clamp(1.875rem,5vw,3.5rem)", fontWeight: 900, letterSpacing: "-.04em", lineHeight: 1.1, margin: ".75rem auto 1.25rem", color: "#f4ece0", maxWidth: "18ch" }}>
             Sẵn sàng vận hành Studio theo cách chuyên nghiệp hơn?
           </h2>
-          <p style={{ color: "#cbc0b0", fontSize: "1rem", marginBottom: "2rem", maxWidth: "42ch", margin: "0 auto 2rem" }}>Tham gia cùng 2,400+ studio ảnh đang dùng TLORA để tiết kiệm thời gian và tăng chất lượng dịch vụ.</p>
+          <p style={{ color: "#cbc0b0", fontSize: "1rem", marginBottom: "2rem", maxWidth: "42ch", margin: "0 auto 2rem" }}>Tham gia cùng 2,400+ studio ảnh đang dùng Decaz Agency để tiết kiệm thời gian và tăng chất lượng dịch vụ.</p>
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
             <a href="#bang-gia" className="tl-btn-primary" style={{ fontSize: "1rem", padding: "1rem 2rem" }}>Đăng ký ngay <ArrowRight size={16} /></a>
             <a href="#tinh-nang" className="tl-btn-ghost" style={{ fontSize: "1rem", padding: "1rem 2rem" }}>Xem tính năng</a>

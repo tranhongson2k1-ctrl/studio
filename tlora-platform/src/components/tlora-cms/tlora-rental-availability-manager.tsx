@@ -50,7 +50,7 @@ export function TloraRentalAvailabilityManager() {
   return (
     <main className="p-5 lg:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
-        <div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">TLORA Rental</p><h1 className="mt-2 text-3xl font-extrabold">Tình trạng trang phục</h1><p className="mt-2 text-sm text-[#8c8174]">Bật “Có sẵn” theo từng size. Khách hàng chỉ thấy Có sẵn hoặc Không có sẵn.</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">Decaz Agency Rental</p><h1 className="mt-2 text-3xl font-extrabold">Tình trạng trang phục</h1><p className="mt-2 text-sm text-[#8c8174]">Bật “Có sẵn” theo từng size. Khách hàng chỉ thấy Có sẵn hoặc Không có sẵn.</p></div>
         <button type="button" onClick={() => void refresh()} disabled={Boolean(busy)} className="inline-flex min-h-10 items-center gap-2 rounded-md border border-white/15 px-4 text-sm font-bold"><RefreshCw size={16} />Tải lại</button>
       </div>
       {message && <p className="mt-5 rounded-md border border-white/10 bg-white/[.04] p-3 text-sm text-[#cbc0b0]">{message}</p>}

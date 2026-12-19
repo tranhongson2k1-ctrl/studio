@@ -38,20 +38,20 @@ export function ConceptAlbumCard({ album, order, priority = false }: ConceptAlbu
         </span>
       )}
 
-      <span className="absolute inset-0 bg-linear-to-t from-black/95 via-black/25 to-transparent" aria-hidden="true" />
+      <span className="absolute inset-0 bg-linear-to-t from-[#07080a]/96 via-[#07080a]/35 to-transparent" aria-hidden="true" />
       <span className="absolute inset-x-0 bottom-0 z-10 p-4 text-left sm:p-5">
-        <span className="block text-[10px] font-bold uppercase tracking-[.14em] text-[var(--brand-gold-soft)] sm:text-xs">{category}</span>
-        <span className="mt-1.5 block line-clamp-1 text-xl font-black uppercase leading-tight tracking-[-.02em] text-white sm:text-2xl">{album.title}</span>
-        <span className="mt-1.5 flex items-end justify-between gap-4">
-          <span className="line-clamp-2 min-w-0 text-xs leading-5 text-white/75 sm:text-sm">{description || "Khám phá trọn bộ concept và câu chuyện hình ảnh."}</span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[var(--brand-gold-soft)] sm:text-sm">Xem album <ArrowRight size={16} aria-hidden="true" /></span>
+        <span className="inline-block rounded-full border border-[#d8b766]/35 bg-[#07080a]/65 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[.14em] text-[var(--brand-gold-soft)] backdrop-blur-md sm:text-[11px]">{category}</span>
+        <span className="mt-2 block line-clamp-1 text-lg font-extrabold uppercase leading-tight tracking-[-.02em] text-[#f8f5ee] sm:text-2xl">{album.title}</span>
+        <span className="mt-1.5 flex items-end justify-between gap-3">
+          <span className="line-clamp-2 min-w-0 text-xs leading-5 text-[#cbc0b0] sm:text-sm">{description || "Khám phá trọn bộ concept và câu chuyện hình ảnh."}</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#d8b766]/15 px-3 py-1 text-xs font-bold text-[var(--brand-gold-soft)] transition-colors group-hover/card:bg-[#d8b766] group-hover/card:text-[#07080a] sm:text-xs">Xem <ArrowRight size={14} aria-hidden="true" /></span>
         </span>
       </span>
     </>
   );
 
   return (
-    <article className="group/card relative aspect-video overflow-hidden rounded-[20px] border border-[var(--album-border)] bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,.3)] opacity-100 transition-[transform,border-color] duration-500 ease-out [animation:concept-card_.55s_ease-out_forwards] hover:-translate-y-1 hover:border-[var(--brand-gold)]" style={{ animationDelay: `${((order - 1) % 15) * 55}ms` }}>
+    <article className="group/card relative aspect-[4/3] overflow-hidden rounded-[20px] border border-[var(--album-border)] bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,.35)] opacity-100 transition-[transform,border-color] duration-500 ease-out active:scale-[.985] [animation:concept-card_.55s_ease-out_forwards] hover:-translate-y-1 hover:border-[var(--brand-gold)] sm:aspect-video" style={{ animationDelay: `${((order - 1) % 15) * 55}ms` }}>
       <Link href={available ? detailHref : "/album-concept"} aria-disabled={!available} aria-label={`Xem album ${album.title}`} className={`relative block size-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-gold)] ${available ? "" : "pointer-events-none opacity-60"}`}>{content}</Link>
     </article>
   );

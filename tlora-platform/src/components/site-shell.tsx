@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BadgeDollarSign, Camera, Images, Newspaper, Orbit, Phone, ShoppingBag } from "lucide-react";
+import { ArrowRight, BadgeDollarSign, Camera, Images, MessageCircle, Newspaper, Orbit, Phone, ShoppingBag, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -62,12 +62,19 @@ export function SiteHeader({ navItems = defaultNav, contact, rentalEnabled = tru
   const [pastHero, setPastHero] = useState(false);
   const isHome = pathname === "/";
   const mobileNavPaths = ["/dich-vu", "/bang-gia", "/thue-trang-phuc", "/album-concept", "/tin-tuc"];
+  const mobileShortLabel = (href: string, label: string) => {
+    if (href === "/dich-vu") return "Dịch vụ";
+    if (href === "/thue-trang-phuc") return "Trang phục";
+    if (href === "/album-concept") return "Concept";
+    return label;
+  };
   const mobileNavItems = mobileNavPaths.flatMap((href) => {
     if (href === "/thue-trang-phuc" && !rentalEnabled) return [];
     const item = navItems.find((candidate) => candidate.href === href) ?? defaultNav.find((candidate) => candidate.href === href);
     if (!item) return [];
-    return [{ ...item, label: href === "/dich-vu" ? "Hệ sinh thái" : item.label }];
+    return [{ ...item, label: mobileShortLabel(href, item.label) }];
   });
+  const isRouteActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
     if (!isHome) return;
@@ -80,30 +87,70 @@ export function SiteHeader({ navItems = defaultNav, contact, rentalEnabled = tru
 
   return (
     <>
-    <header className={`${isHome ? "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-400" : "sticky top-0 z-40 border-b border-white/10 bg-[#07080a]/85 backdrop-blur-xl"} ${isHome && pastHero ? "border-b border-white/10 bg-[#08090b]/88 backdrop-blur-xl" : "border-b border-transparent bg-transparent"}`}>
-      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 ${isHome && pastHero ? "py-2" : "py-2.5 sm:py-3"}`}>
-        <Link href="/" className="flex shrink-0 items-center" aria-label="TLORA Studio — Trang chủ">
-          <BrandLogo fetchPriority="high" className="h-11 w-[116px] sm:h-12 sm:w-[132px] lg:h-14 lg:w-[150px]" />
+    <header className={`${isHome ? "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300" : "sticky top-0 z-40 border-b border-white/10 bg-[#07080a]/90 shadow-[0_8px_32px_rgba(0,0,0,.35)] backdrop-blur-2xl"} ${isHome && pastHero ? "border-b border-white/10 bg-[#08090b]/90 shadow-[0_8px_32px_rgba(0,0,0,.4)] backdrop-blur-2xl" : isHome ? "border-b border-transparent bg-linear-to-b from-[#07080a]/75 via-[#07080a]/30 to-transparent" : ""}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 ${isHome && pastHero ? "py-2" : "py-2.5 sm:py-3"}`}>
+        <Link href="/" className="flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f3d88e]" aria-label="Decaz Agency — Trang chủ">
+          <BrandLogo fetchPriority="high" className="h-10 w-[112px] sm:h-12 sm:w-[132px] lg:h-13 lg:w-[146px]" />
         </Link>
-        <nav className="hidden items-center gap-7 text-sm font-medium text-zinc-300 lg:flex" aria-label="Điều hướng chính">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} data-cms-preview-navigation className="transition hover:text-[#f3d88e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f3d88e]">
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-1 text-sm font-medium text-[#cbc0b0] lg:flex" aria-label="Điều hướng chính">
+          {navItems.map((item) => {
+            const active = isRouteActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                data-cms-preview-navigation
+                aria-current={active ? "page" : undefined}
+                className={`relative rounded-md px-3.5 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f3d88e] ${
+                  active ? "text-[#f8f5ee] font-semibold" : "text-[#cbc0b0] hover:bg-white/[.05] hover:text-[#f3d88e]"
+                }`}
+              >
+                {item.label}
+                {active && <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-[#d8b766]" />}
+              </Link>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-2">
           {rentalEnabled && <RentalCartButton />}
-          {isHome && <Link href="/bang-gia" className="home-button-primary min-h-9 whitespace-nowrap px-3 text-xs sm:min-h-10 sm:px-4 sm:text-sm lg:min-h-11">Đặt lịch <ArrowRight className="hidden min-[390px]:block" size={14} aria-hidden="true" /></Link>}
+          {pathname !== "/bang-gia" && (
+            <Link href="/bang-gia" className="home-button-primary min-h-10 whitespace-nowrap px-3.5 text-xs sm:min-h-10 sm:px-4 sm:text-sm lg:min-h-11 lg:px-5">
+              Đặt lịch <ArrowRight className="hidden min-[380px]:block" size={14} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </header>
     <ContactDock contact={contact} />
-    <nav id="mobile-site-navigation" className="fixed inset-x-2 bottom-2 z-[60] grid grid-cols-5 overflow-hidden rounded-2xl border border-white/10 bg-[#f8f5ee]/95 px-1 pt-1.5 text-[#51493f] shadow-[0_18px_60px_rgba(0,0,0,.45)] backdrop-blur-xl lg:hidden" style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }} aria-label="Điều hướng mobile">
+    <nav
+      id="mobile-site-navigation"
+      className="fixed inset-x-3 bottom-3 z-[60] overflow-hidden rounded-2xl border border-white/12 bg-[#101115]/92 px-1.5 pt-1.5 text-[#cbc0b0] shadow-[0_14px_44px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-2xl lg:hidden"
+      style={{
+        display: "grid",
+        gridTemplateColumns: `repeat(${Math.max(1, mobileNavItems.length)}, minmax(0, 1fr))`,
+        paddingBottom: "max(6px, env(safe-area-inset-bottom))",
+      }}
+      aria-label="Điều hướng mobile"
+    >
       {mobileNavItems.map((item) => {
         const Icon = navIcon(item.href);
-        const active = pathname === item.href;
-        return <Link key={item.href} href={item.href} data-cms-preview-navigation className={`flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 text-center text-[10px] font-semibold transition ${active ? "bg-[#d8b766]/18 text-[#9b731b]" : "hover:bg-black/5"}`}><Icon size={19} strokeWidth={active ? 2.4 : 1.8} aria-hidden="true" /><span className="flex min-h-[2.3em] w-full items-center justify-center whitespace-normal break-words leading-[1.15]">{item.label}</span></Link>;
+        const active = isRouteActive(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            data-cms-preview-navigation
+            aria-current={active ? "page" : undefined}
+            className={`relative flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[11px] font-medium transition-all duration-200 active:scale-[.95] ${
+              active
+                ? "bg-[#d8b766]/16 font-semibold text-[#f3d88e] ring-1 ring-inset ring-[#d8b766]/30"
+                : "text-[#cbc0b0]/85 hover:bg-white/[.05] hover:text-[#f8f5ee]"
+            }`}
+          >
+            <Icon size={19} strokeWidth={active ? 2.3 : 1.75} aria-hidden="true" />
+            <span className="w-full truncate leading-tight">{item.label}</span>
+          </Link>
+        );
       })}
     </nav>
     </>
@@ -111,15 +158,66 @@ export function SiteHeader({ navItems = defaultNav, contact, rentalEnabled = tru
 }
 
 function ContactDock({ contact }: { contact?: SiteContact }) {
+  const [open, setOpen] = useState(false);
   const phone = contact?.phone?.trim() || "";
   const facebook = externalUrl((contact?.facebookUrl || contact?.facebook_url || "").trim());
   const zalo = zaloUrl((contact?.zalo || contact?.zalo_phone || "").trim());
   if (!phone && !facebook && !zalo) return null;
-  return <div className="fixed bottom-24 right-3 z-[55] flex flex-col gap-2 lg:bottom-6 lg:right-5" aria-label="Liên hệ nhanh">
-    {facebook && <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-11 place-items-center rounded-full border-2 border-white bg-[#1877f2] text-xl font-black text-white shadow-lg transition hover:scale-105">f</a>}
-    {zalo && <a href={zalo} target="_blank" rel="noreferrer" aria-label="Zalo OA" className="grid size-11 place-items-center rounded-full border-2 border-white bg-[#0068ff] text-[11px] font-black text-white shadow-lg transition hover:scale-105">Zalo</a>}
-    {phone && <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} aria-label={`Gọi hotline ${phone}`} className="grid size-11 place-items-center rounded-full border-2 border-white bg-[#d8b766] text-[#07080a] shadow-lg transition hover:scale-105"><Phone size={19} aria-hidden="true" /></a>}
-  </div>;
+
+  return (
+    <div className="fixed bottom-[88px] right-3.5 z-[55] flex flex-col items-end gap-2 lg:bottom-6 lg:right-5" aria-label="Liên hệ nhanh">
+      <div className={`flex flex-col items-end gap-2 transition-all duration-200 ${open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0 lg:pointer-events-auto lg:translate-y-0 lg:opacity-100"}`}>
+        {facebook && (
+          <a
+            href={facebook}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+            className="flex h-11 items-center gap-2 rounded-full border border-white/15 bg-[#101115]/92 px-3.5 text-xs font-semibold text-[#f8f5ee] shadow-[0_10px_30px_rgba(0,0,0,.55)] backdrop-blur-xl transition hover:border-[#d8b766]/60 hover:text-[#f3d88e] lg:size-11 lg:justify-center lg:px-0"
+          >
+            <span className="grid size-6 place-items-center rounded-full bg-[#1877f2] text-xs font-black text-white lg:size-7 lg:text-sm">f</span>
+            <span className="lg:hidden">Facebook</span>
+          </a>
+        )}
+        {zalo && (
+          <a
+            href={zalo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Zalo OA"
+            className="flex h-11 items-center gap-2 rounded-full border border-white/15 bg-[#101115]/92 px-3.5 text-xs font-semibold text-[#f8f5ee] shadow-[0_10px_30px_rgba(0,0,0,.55)] backdrop-blur-xl transition hover:border-[#d8b766]/60 hover:text-[#f3d88e] lg:size-11 lg:justify-center lg:px-0"
+          >
+            <span className="grid size-6 place-items-center rounded-full bg-[#0068ff] text-[9px] font-black text-white lg:size-7 lg:text-[10px]">Zalo</span>
+            <span className="lg:hidden">Nhắn Zalo</span>
+          </a>
+        )}
+        {phone && (
+          <a
+            href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+            aria-label={`Gọi hotline ${phone}`}
+            className="flex h-11 items-center gap-2 rounded-full border border-[#d8b766]/50 bg-[#d8b766] px-3.5 text-xs font-bold text-[#07080a] shadow-[0_10px_30px_rgba(0,0,0,.55)] transition hover:bg-[#f3d88e] lg:size-11 lg:justify-center lg:px-0"
+          >
+            <Phone size={16} aria-hidden="true" />
+            <span className="lg:hidden">Gọi ngay</span>
+          </a>
+        )}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((current) => !current)}
+        aria-expanded={open}
+        aria-label={open ? "Đóng liên hệ nhanh" : "Mở liên hệ nhanh"}
+        className={`grid size-12 place-items-center rounded-full border shadow-[0_12px_32px_rgba(0,0,0,.6)] backdrop-blur-xl transition-all duration-200 active:scale-95 lg:hidden ${
+          open
+            ? "border-white/15 bg-[#1c1813] text-[#f8f5ee]"
+            : "border-[#f3d88e]/45 bg-[#d8b766] text-[#07080a]"
+        }`}
+      >
+        {open ? <X size={20} aria-hidden="true" /> : <MessageCircle size={20} aria-hidden="true" />}
+      </button>
+    </div>
+  );
 }
 
 function EcosystemFooterLinks({ home = false }: { home?: boolean }) {
@@ -128,7 +226,7 @@ function EcosystemFooterLinks({ home = false }: { home?: boolean }) {
       <p className={home ? "home-eyebrow" : "font-semibold text-white"}>HỆ SINH THÁI TL</p>
       <div className="mt-3 flex flex-col items-start gap-1">
         <Link href="/dich-vu?linh-vuc=media" className="transition hover:text-[#f3d88e]">TL Media</Link>
-        <Link href="/dich-vu?linh-vuc=studio" className="transition hover:text-[#f3d88e]">TLORA Studio</Link>
+        <Link href="/dich-vu?linh-vuc=studio" className="transition hover:text-[#f3d88e]">Decaz Agency</Link>
         <Link href="/dich-vu?linh-vuc=academy" className="transition hover:text-[#f3d88e]">TL Academy</Link>
       </div>
     </nav>
@@ -144,7 +242,7 @@ export function SiteFooter({ contact }: { contact?: SiteContact }) {
     return (
       <footer className="border-t border-white/10 bg-[#07080a] py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} {isDangKy ? "TLORA Studio OS" : contact?.siteName || "TLORA Studio"}. Bảo lưu mọi quyền.</p>
+          <p>© {new Date().getFullYear()} {isDangKy ? "Decaz Agency OS" : contact?.siteName || "Decaz Agency"}. Bảo lưu mọi quyền.</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Liên kết pháp lý">
             <Link href="/chinh-sach-bao-mat" className="transition hover:text-[#f3d88e]">
               Chính sách bảo mật
@@ -167,7 +265,7 @@ export function SiteFooter({ contact }: { contact?: SiteContact }) {
         </div>
         <div className="text-sm leading-7">
           <p className="home-eyebrow">Liên hệ</p>
-          <p className="mt-4 text-[#f5f1e8]">{contact?.email || "hello@tlorastudio.vn"}</p>
+          <p className="mt-4 text-[#f5f1e8]">{contact?.email || "contact@decazagency.vn"}</p>
           <p className="text-[#f5f1e8]">{contact?.phone || "0901 234 567"}</p>
           {contact?.address && <p className="mt-2">{contact.address}</p>}
         </div>
@@ -183,13 +281,13 @@ export function SiteFooter({ contact }: { contact?: SiteContact }) {
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              title="Bản đồ TLORA Studio"
+              title="Bản đồ Decaz Agency"
             />
           </div>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-        <p>© {new Date().getFullYear()} {contact?.siteName || "TLORA Studio"}. Bảo lưu mọi quyền.</p>
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 pb-28 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10 lg:pb-6">
+        <p>© {new Date().getFullYear()} {contact?.siteName || "Decaz Agency"}. Bảo lưu mọi quyền.</p>
         <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Liên kết pháp lý">
           <Link href="/chinh-sach-bao-mat" className="transition hover:text-[#f3d88e]">Chính sách bảo mật</Link>
           <Link href="/dieu-khoan-dich-vu" className="transition hover:text-[#f3d88e]">Điều khoản dịch vụ</Link>

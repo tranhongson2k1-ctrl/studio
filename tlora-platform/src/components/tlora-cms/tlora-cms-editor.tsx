@@ -251,7 +251,7 @@ export function TloraCmsEditor({
       const response = await fetch("/api/admin/tlora/pages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pageId: initialPage.id, changeNote: "Xuất bản từ TLORA CMS" }),
+        body: JSON.stringify({ pageId: initialPage.id, changeNote: "Xuất bản từ Decaz Agency CMS" }),
       });
       const result = await response.json() as { published?: boolean; error?: string };
       if (!response.ok) throw new Error(result.error || "Không thể xuất bản.");
@@ -263,7 +263,7 @@ export function TloraCmsEditor({
         });
         if (!metaResponse.ok) throw new Error("Không thể xuất bản metadata của trang hiện tại.");
       }
-      setMessage("Website TLORA đã được xuất bản và tạo một phiên bản khôi phục.");
+      setMessage("Website Decaz Agency đã được xuất bản và tạo một phiên bản khôi phục.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Không thể xuất bản.");
     } finally {
@@ -321,7 +321,7 @@ export function TloraCmsEditor({
             <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">Chọn lĩnh vực để sửa</p>
             <p className="mt-2 text-xs leading-5 text-[#8c8174]">Mở thẳng nội dung từng lĩnh vực trong Live Preview, không cần click vào khung hình.</p>
             <div className="mt-3 grid gap-2">
-              {["TLORA Studio", "TL Production", "TL Academy"].map((label, index) => <button key={label} type="button" onClick={() => selectEcosystemBranch(index)} className="flex min-h-10 items-center justify-between rounded-md border border-white/10 px-3 text-left text-xs font-bold text-[#cbc0b0] hover:border-[#d8b766] hover:text-white">{label}<ArrowRight size={14} /></button>)}
+              {["Decaz Agency", "TL Production", "TL Academy"].map((label, index) => <button key={label} type="button" onClick={() => selectEcosystemBranch(index)} className="flex min-h-10 items-center justify-between rounded-md border border-white/10 px-3 text-left text-xs font-bold text-[#cbc0b0] hover:border-[#d8b766] hover:text-white">{label}<ArrowRight size={14} /></button>)}
             </div>
           </div>}
           <div className="flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">
@@ -368,7 +368,7 @@ export function TloraCmsEditor({
             <iframe
               ref={previewRef}
               src="/?cmsPreview=1"
-              title="Live Preview website TLORA"
+              title="Live Preview website Decaz Agency"
               onLoad={syncPreview}
               sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"
               className="h-[760px] w-full border-0 bg-[#14110f]"

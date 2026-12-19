@@ -17,7 +17,7 @@ export function TloraMenuManager({ initialMenu }: { initialMenu: TloraCmsMenu })
     const result = await response.json() as { menu?: TloraCmsMenu; error?: string };
     if (!response.ok || !result.menu) return setMessage(result.error || "Không thể lưu menu.");
     setMenu(result.menu);
-    setMessage("Đã lưu menu TLORA.");
+    setMessage("Đã lưu menu Decaz Agency.");
   }
 
   return (

@@ -96,11 +96,11 @@ export function CustomerGalleryCreator({ tenantMode = false }: { tenantMode?: bo
     <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-zinc-950">Tạo thư mục khách hàng TLORA</h2>
+          <h2 className="text-xl font-bold text-zinc-950">Tạo thư mục khách hàng Decaz Agency</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-600">
             {tenantMode
               ? "Tạo thư mục theo tên khách và 2 thư mục con FILE GỐC, FILE CHỈNH SỬA trong Google Drive của studio."
-              : "Tạo thư mục theo tên khách và 2 thư mục con FILE GỐC, FILE CHỈNH SỬA bằng Drive API TLORA trên Vercel."}
+              : "Tạo thư mục theo tên khách và 2 thư mục con FILE GỐC, FILE CHỈNH SỬA bằng Drive API Decaz Agency trên Vercel."}
           </p>
         </div>
         <span className="grid size-10 place-items-center rounded-md bg-zinc-950 text-white">

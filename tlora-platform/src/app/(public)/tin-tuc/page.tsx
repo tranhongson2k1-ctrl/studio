@@ -8,7 +8,7 @@ import { listPublishedTloraPosts } from "@/repositories/tlora/posts-repository";
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = await getPublishedTloraPageMeta("news");
-  return buildTloraPageMetadata(meta, "/tin-tuc", { title: "Cảm hứng chụp ảnh concept | TLORA", description: "Gợi ý chọn concept, chuẩn bị trang phục và tạo dáng." });
+  return buildTloraPageMetadata(meta, "/tin-tuc", { title: "Cảm hứng chụp ảnh concept | Decaz Agency", description: "Gợi ý chọn concept, chuẩn bị trang phục và tạo dáng." });
 }
 
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export default async function NewsPage() {
           <Link key={post.id} href={`/tin-tuc/${post.slug}`} data-cms-preview-navigation className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] shadow-xl shadow-black/20 transition hover:border-[#d8b766]/40">
             {post.coverImageUrl && <div className="aspect-video bg-white/5" style={{ backgroundImage: `url(${post.coverImageUrl})`, backgroundPosition: "center", backgroundSize: "cover" }} />}
             <div className="p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d8b766]">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("vi-VN") : "TLORA"}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d8b766]">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("vi-VN") : "Decaz Agency"}</p>
               <h2 className="mt-3 text-xl font-bold text-white">{post.title}</h2>
               {post.excerpt && <p className="mt-3 text-sm leading-6 text-zinc-400">{post.excerpt}</p>}
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#d8b766]">Đọc bài viết <ArrowRight size={15} /></span>

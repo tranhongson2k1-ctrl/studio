@@ -281,11 +281,11 @@ button[disabled],
 
 .home-mobile-carousel {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   margin-inline: -20px;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  padding: 16px calc((100vw - min(82vw, 390px)) / 2) 28px;
+  padding: 14px calc((100vw - min(84vw, 390px)) / 2) 20px;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -295,13 +295,13 @@ button[disabled],
 .home-mobile-carousel::-webkit-scrollbar { display: none; }
 
 .home-mobile-carousel > * {
-  flex: 0 0 min(82vw, 390px);
-  filter: saturate(.65) brightness(.62);
-  opacity: .58;
+  flex: 0 0 min(84vw, 390px);
+  filter: saturate(.78) brightness(.74);
+  opacity: .72;
   scroll-snap-align: center;
-  transform: scale(.92) translateY(8px);
+  transform: scale(.94) translateY(6px);
   transform-origin: center;
-  transition: filter .45s var(--motion-editorial), opacity .45s var(--motion-editorial), transform .45s var(--motion-editorial);
+  transition: filter .4s var(--motion-editorial), opacity .4s var(--motion-editorial), transform .4s var(--motion-editorial);
 }
 
 .home-mobile-carousel > [data-carousel-active="true"] {
@@ -335,12 +335,18 @@ button[disabled],
   [data-cms-image-badge] { top: 76px !important; }
 
   .home-marquee-band {
-    bottom: calc(70px + max(6px, env(safe-area-inset-bottom)));
-    left: 0;
-    position: absolute;
-    right: 0;
-    z-index: 40;
+    position: relative;
+    z-index: 20;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes concept-card {
@@ -441,25 +447,25 @@ body:has([role="dialog"]) .home-sticky-cta { display: none; }
   transform: translateY(0);
 }
 
-/* ── TLORA Studio Aurora Text Effect ─────────────────────────── */
+/* ── Champagne-Gold & Warm Ivory Editorial Metallic Shimmer ──── */
 .home-editorial-title.home-shine,
 .tlora-text-title {
   font-family: var(--font-body), Inter, Arial, sans-serif;
   background-image: linear-gradient(
     115deg,
-    #dfbb63 0%,
-    #34d399 22%,
-    #ffc640 45%,
-    #e54cff 72%,
-    #dfbb63 100%
+    #f8f5ee 0%,
+    #f3d88e 28%,
+    #d8b766 52%,
+    #f8f5ee 76%,
+    #d8b766 100%
   ) !important;
-  background-size: 280% 280% !important;
+  background-size: 240% 240% !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  animation: aurora-text-sweep 5.5s ease-in-out infinite alternate !important;
-  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7));
+  animation: aurora-text-sweep 7s ease-in-out infinite alternate !important;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.65));
   will-change: background-position;
 }
 
@@ -467,21 +473,20 @@ body:has([role="dialog"]) .home-sticky-cta { display: none; }
   background-image: linear-gradient(
     105deg,
     #f8f5ee 0%,
-    #f3d88e 18%,
-    #34d399 38%,
-    #8ad8ff 54%,
-    #e879f9 72%,
-    #ffd76a 88%,
+    #f8f5ee 26%,
+    #f3d88e 48%,
+    #d8b766 64%,
+    #f3d88e 80%,
     #f8f5ee 100%
   ) !important;
   background-position: 0% 50%;
-  background-size: 320% 100% !important;
+  background-size: 260% 100% !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  animation: tlora-aurora-luxury 4s linear infinite !important;
-  filter: drop-shadow(0 3px 16px rgba(0, 0, 0, .7)) drop-shadow(0 0 18px rgba(216, 183, 102, .16));
+  animation: tlora-aurora-luxury 6.5s ease-in-out infinite alternate !important;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, .75));
   will-change: background-position;
 }
 

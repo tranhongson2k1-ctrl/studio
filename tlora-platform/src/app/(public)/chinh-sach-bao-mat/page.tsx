@@ -3,10 +3,10 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
-  description: "Chính sách bảo vệ dữ liệu cá nhân của TLORA Studio.",
+  description: "Chính sách bảo vệ dữ liệu cá nhân của Decaz Agency.",
   openGraph: {
     title: "Chính sách bảo mật",
-    description: "Chính sách bảo vệ dữ liệu cá nhân của TLORA Studio.",
+    description: "Chính sách bảo vệ dữ liệu cá nhân của Decaz Agency.",
     images: ["/brand/tlora-logo.png"],
   },
 };
@@ -17,10 +17,10 @@ const sections = [
     content: (
       <>
         <p>
-          Chính sách này áp dụng khi bạn truy cập website, đặt lịch, sử dụng album khách hàng, gửi yêu cầu chỉnh sửa hoặc liên hệ với TLORA Studio (gọi chung là “TLORA”, “chúng tôi”). TLORA là bên kiểm soát dữ liệu cá nhân đối với dữ liệu được thu thập trực tiếp qua các kênh này.
+          Chính sách này áp dụng khi bạn truy cập website, đặt lịch, sử dụng album khách hàng, gửi yêu cầu chỉnh sửa hoặc liên hệ với Decaz Agency (gọi chung là “Decaz Agency”, “chúng tôi”). Decaz Agency là bên kiểm soát dữ liệu cá nhân đối với dữ liệu được thu thập trực tiếp qua các kênh này.
         </p>
         <p>
-          Nếu có câu hỏi hoặc yêu cầu về dữ liệu cá nhân, vui lòng liên hệ: <a className="text-[#f3d88e] underline underline-offset-4" href="mailto:hello@tlorastudio.vn">hello@tlorastudio.vn</a> hoặc 0901 234 567.
+          Nếu có câu hỏi hoặc yêu cầu về dữ liệu cá nhân, vui lòng liên hệ: <a className="text-[#f3d88e] underline underline-offset-4" href="mailto:contact@decazagency.vn">contact@decazagency.vn</a> hoặc 0901 234 567.
         </p>
       </>
     ),
@@ -54,8 +54,8 @@ const sections = [
     title: "4. Chia sẻ và xử lý dữ liệu",
     content: (
       <>
-        <p>TLORA không bán dữ liệu cá nhân. Dữ liệu có thể được cung cấp cho nhân sự được phân quyền và nhà cung cấp hạ tầng cần thiết để vận hành dịch vụ, như Supabase, Google Drive và Vercel, theo phạm vi công việc và biện pháp bảo mật phù hợp.</p>
-        <p>Chúng tôi chỉ cung cấp dữ liệu cho cơ quan có thẩm quyền khi có yêu cầu hợp pháp, hoặc cho bên thứ ba khi bạn đã đồng ý/việc đó cần thiết để thực hiện dịch vụ. Một số nhà cung cấp hạ tầng có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam; khi đó, TLORA áp dụng các biện pháp cần thiết theo pháp luật về chuyển dữ liệu cá nhân ra nước ngoài.</p>
+        <p>Decaz Agency không bán dữ liệu cá nhân. Dữ liệu có thể được cung cấp cho nhân sự được phân quyền và nhà cung cấp hạ tầng cần thiết để vận hành dịch vụ, như Supabase, Google Drive và Vercel, theo phạm vi công việc và biện pháp bảo mật phù hợp.</p>
+        <p>Chúng tôi chỉ cung cấp dữ liệu cho cơ quan có thẩm quyền khi có yêu cầu hợp pháp, hoặc cho bên thứ ba khi bạn đã đồng ý/việc đó cần thiết để thực hiện dịch vụ. Một số nhà cung cấp hạ tầng có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam; khi đó, Decaz Agency áp dụng các biện pháp cần thiết theo pháp luật về chuyển dữ liệu cá nhân ra nước ngoài.</p>
       </>
     ),
   },
@@ -81,7 +81,7 @@ const sections = [
     title: "7. Dữ liệu của trẻ em và sự cố dữ liệu",
     content: (
       <>
-        <p>Đối với khách hàng chưa đủ tuổi thành niên theo quy định pháp luật, TLORA yêu cầu sự đồng ý phù hợp của cha, mẹ hoặc người giám hộ trước khi xử lý dữ liệu, đặc biệt là ảnh và thông tin nhận diện.</p>
+        <p>Đối với khách hàng chưa đủ tuổi thành niên theo quy định pháp luật, Decaz Agency yêu cầu sự đồng ý phù hợp của cha, mẹ hoặc người giám hộ trước khi xử lý dữ liệu, đặc biệt là ảnh và thông tin nhận diện.</p>
         <p>Nếu phát hiện sự cố có nguy cơ ảnh hưởng đến quyền và lợi ích hợp pháp của chủ thể dữ liệu, chúng tôi sẽ thực hiện các bước xử lý, thông báo và phối hợp với cơ quan có thẩm quyền theo quy định hiện hành.</p>
       </>
     ),
@@ -99,10 +99,10 @@ export default function PrivacyPolicyPage() {
     <article className="bg-[#14110f] px-4 py-14 text-[#f4ece0] sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm text-[#f3d88e] transition hover:text-white">← Về trang chủ</Link>
-        <p className="mt-10 font-mono text-xs uppercase tracking-[0.16em] text-[#c99a5e]">TLORA Studio</p>
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.16em] text-[#c99a5e]">Decaz Agency</p>
         <h1 className="mt-3 font-heading text-4xl font-extrabold sm:text-5xl">Chính sách bảo mật</h1>
         <p className="mt-5 text-sm leading-7 text-[#cbc0b0]">Ngày hiệu lực: 20/06/2026 · Cập nhật lần cuối: 20/06/2026</p>
-        <p className="mt-8 text-lg leading-8 text-[#cbc0b0]">TLORA tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân khi cung cấp dịch vụ studio, album khách hàng và các tiện ích trực tuyến.</p>
+        <p className="mt-8 text-lg leading-8 text-[#cbc0b0]">Decaz Agency tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân khi cung cấp dịch vụ studio, album khách hàng và các tiện ích trực tuyến.</p>
         <div className="mt-12 space-y-10 [&_li]:ml-5 [&_li]:mt-2 [&_li]:list-disc [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:text-[#cbc0b0]">
           {sections.map((section) => <section key={section.title}><h2 className="font-heading text-2xl font-bold text-white">{section.title}</h2><div className="leading-7 text-[#cbc0b0]">{section.content}</div></section>)}
         </div>

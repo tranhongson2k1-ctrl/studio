@@ -28,7 +28,7 @@ const services = [
     label: "SINH NHẬT",
     title: "Một buổi chụp sinh nhật không chỉ là thổi nến",
     description:
-      "TLORA dựng concept theo đúng tính cách và cột mốc tuổi của bạn. Màu sắc, set trang trí và trang phục đều kể một câu chuyện, không phải đứng cạnh phông nền có sẵn.",
+      "Decaz Agency dựng concept theo đúng tính cách và cột mốc tuổi của bạn. Màu sắc, set trang trí và trang phục đều kể một câu chuyện, không phải đứng cạnh phông nền có sẵn.",
     who: "Dành cho ai đang đánh dấu một tuổi mới, một mốc quan trọng, muốn lưu lại bằng ảnh thay vì chỉ video ngắn.",
     mood: "MOOD - Pop màu, tuổi mới",
     image: "/concept/concept-01.webp",
@@ -116,7 +116,7 @@ const services = [
 
 const processSteps = [
   ["01", "Tư vấn và chọn concept", "Chọn mục tiêu hình ảnh, phong cách, trang phục và thời lượng phù hợp."],
-  ["02", "Chuẩn bị set và moodboard", "TLORA lên moodboard, setup ánh sáng, makeup và đạo cụ theo concept đã chốt."],
+  ["02", "Chuẩn bị set và moodboard", "Decaz Agency lên moodboard, setup ánh sáng, makeup và đạo cụ theo concept đã chốt."],
   ["03", "Chụp tại studio", "Photographer hướng dẫn tạo dáng trực tiếp, chỉnh kịp thời tại set."],
   ["04", "Chọn ảnh online", "Khách nhận album riêng, chấm và ghi chú chỉnh sửa cho từng file."],
   ["05", "Retouch và bàn giao", "File hoàn thiện được upload vào album, khách tải về theo đúng ghi chú."],
@@ -129,10 +129,10 @@ const whyCards = [
 ];
 
 const faqs = [
-  ["Tôi chưa biết chọn concept nào thì sao?", "TLORA tư vấn dựa trên mục đích dùng ảnh và tính cách của bạn trước khi chốt mood, trang phục và bối cảnh. Bạn không cần tự nghĩ ra concept từ đầu."],
+  ["Tôi chưa biết chọn concept nào thì sao?", "Decaz Agency tư vấn dựa trên mục đích dùng ảnh và tính cách của bạn trước khi chốt mood, trang phục và bối cảnh. Bạn không cần tự nghĩ ra concept từ đầu."],
   ["Buổi chụp kéo dài bao lâu?", "Tùy dịch vụ: 60-90 phút cho Sinh nhật, 45-60 phút cho Beauty, 90-120 phút cho Concept trang phục có nhiều set bối cảnh."],
   ["Tôi có thể đổi trang phục bao nhiêu lần?", "Mỗi dịch vụ có số lượt đổi trang phục cụ thể, được ghi rõ trong hóa đơn giá trị của từng concept ở trên."],
-  ["Ảnh có được chỉnh sửa da tự nhiên không?", "Có. TLORA retouch giữ nét gương mặt thật, chỉ làm sáng và mịn da hợp lý, không thay đổi cấu trúc khuôn mặt."],
+  ["Ảnh có được chỉnh sửa da tự nhiên không?", "Có. Decaz Agency retouch giữ nét gương mặt thật, chỉ làm sáng và mịn da hợp lý, không thay đổi cấu trúc khuôn mặt."],
   ["Bao lâu thì nhận được ảnh?", "Khách chọn ảnh online trong 48h sau buổi chụp, ảnh đã retouch được bàn giao theo lịch hẹn cụ thể tại buổi tư vấn."],
 ];
 
@@ -199,7 +199,7 @@ async function getPublishedHomeSafe() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { page } = await getPublishedHomeSafe();
-  return buildTloraPageMetadata({ title: page?.seo_title || "", description: page?.seo_description || "", ogImageUrl: page?.og_image_url || "" }, "/", { title: "TLORA Studio", description: "TLORA Studio chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng." });
+  return buildTloraPageMetadata({ title: page?.seo_title || "", description: page?.seo_description || "", ogImageUrl: page?.og_image_url || "" }, "/", { title: "Decaz Agency", description: "Decaz Agency chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng." });
 }
 
 export default async function HomePage() {
@@ -222,9 +222,9 @@ export default async function HomePage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "TLORA Studio",
+    name: "Decaz Agency",
     url: "https://tlgroup.site",
-    description: "TLORA Studio chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng.",
+    description: "Decaz Agency chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng.",
     inLanguage: "vi-VN",
   };
 
@@ -234,15 +234,15 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div id="top" className="home-luxury flex flex-col">
         <div className="home-hero-stage relative">
-        <section hidden={publishedSections.hero?.isEnabled === false} id="home-hero" data-cms-section-root="hero" className="relative flex min-h-svh items-end overflow-hidden px-5 pb-[10rem] pt-28 sm:px-8 lg:px-10 lg:pb-16">
+        <section hidden={publishedSections.hero?.isEnabled === false} id="home-hero" data-cms-section-root="hero" className="relative flex min-h-[88svh] items-end overflow-hidden px-5 pb-12 pt-28 sm:min-h-[92svh] sm:px-8 sm:pb-16 lg:min-h-svh lg:px-10 lg:pb-16">
           <HeroBannerSlideshow initialSlides={heroSlides} fallbackImage={heroFallbackImage} imagePosition={heroImagePosition} />
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#08090b]/58 via-transparent to-[#08090b]/92" />
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#08090b]/78 via-[#08090b]/22 to-transparent lg:via-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#07080a]/65 via-[#07080a]/15 to-[#07080a]/95" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#07080a]/85 via-[#07080a]/30 to-transparent lg:via-transparent" />
           <div className="home-hero-copy relative mx-auto w-full max-w-7xl">
-            <h1 data-cms-section="hero" data-cms-field="title" className="home-editorial-title tlora-aurora-title max-w-[10ch] text-[clamp(2.65rem,12vw,5rem)] leading-[1.15] sm:max-w-[12ch] lg:max-w-[13ch] lg:text-[clamp(5rem,7.4vw,7rem)] lg:leading-[1.1]">
+            <h1 data-cms-section="hero" data-cms-field="title" className="home-editorial-title tlora-aurora-title max-w-[11ch] text-[clamp(2.4rem,10.5vw,4.75rem)] leading-[1.1] sm:max-w-[12ch] lg:max-w-[13ch] lg:text-[clamp(4.75rem,7vw,6.75rem)] lg:leading-[1.08]">
               {String(publishedHero.title || "Mỗi set chụp là một concept dựng riêng cho bạn.")}
             </h1>
-            <div className="home-rotating-copy mt-5 max-w-3xl" aria-label={heroRotatingLines.map((item) => item.text).join(". ")}>
+            <div className="home-rotating-copy mt-4 max-w-3xl sm:mt-5" aria-label={heroRotatingLines.map((item) => item.text).join(". ")}>
               {heroRotatingLines.map((item) => (
                 <p key={item.field} aria-hidden="true" data-cms-section="hero" data-cms-field={item.field} className="home-rotating-line">
                   <i aria-hidden="true" />
@@ -251,7 +251,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-7 flex flex-col gap-3 min-[430px]:flex-row">
-              <Link data-cms-section="hero" data-cms-field="ctaHref" href={String(publishedHero.ctaHref || "/bang-gia")} className="home-button-primary px-6">
+              <Link data-cms-section="hero" data-cms-field="ctaHref" href={String(publishedHero.ctaHref || "/bang-gia")} className="home-button-primary min-h-12 w-full px-6 min-[430px]:w-auto">
                 <span data-cms-section="hero" data-cms-field="ctaLabel">{String(publishedHero.ctaLabel || "Đặt lịch tư vấn")}</span><ArrowRight size={17} aria-hidden="true" />
               </Link>
               <PillLink href="#mood"><span data-cms-section="hero" data-cms-field="text.secondaryCta">{cmsText(publishedHero, "secondaryCta", "Xem mood ảnh mẫu")}</span></PillLink>
@@ -259,12 +259,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <div className="home-marquee-band w-full overflow-hidden border-y border-white/10 bg-[var(--home-background-secondary)] py-4" aria-label="Phong cách TLORA">
+        <div className="home-marquee-band w-full overflow-hidden border-y border-white/10 bg-[var(--home-background-secondary)] py-4" aria-label="Phong cách Decaz Agency">
           <div className="home-marquee-track flex items-center text-sm font-semibold uppercase tracking-[.2em] text-[var(--home-text-secondary)]">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
                 {[0, 1, 2].flatMap((repeatIndex) =>
-                  ["Fashion", "Beauty", "Portrait", "Personal Story", "TLORA"].map((word, index) => (
+                  ["Fashion", "Beauty", "Portrait", "Personal Story", "Decaz Agency"].map((word, index) => (
                     <span key={`${copy}-${repeatIndex}-${word}`} className="flex items-center">
                       <i className="mx-5 size-1 not-italic bg-[var(--home-accent-gold)]" />
                       <span
@@ -286,12 +286,12 @@ export default async function HomePage() {
         <section hidden={publishedSections.about?.isEnabled === false} data-cms-section-root="about" className="px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-36">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
             <div data-reveal data-reveal-delay="0" className="relative mx-auto w-full max-w-xl pb-12 pr-8 sm:pb-16 sm:pr-14">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[var(--home-background-elevated)]"><Image data-cms-section="about" data-cms-field="images.primary" data-cms-image-url={cmsImage(publishedAbout, "primary", cmsImage(publishedServices, "service.beauty", services[1].image))} src={cmsImage(publishedAbout, "primary", cmsImage(publishedServices, "service.beauty", services[1].image))} alt="Chân dung beauty editorial tại TLORA" fill sizes="(min-width: 1024px) 42vw, 90vw" quality={70} className="home-img-reveal object-cover" /></div>
-              <div className="absolute bottom-0 right-0 aspect-[3/4] w-[38%] overflow-hidden rounded-[18px] border-[6px] border-[var(--home-background-primary)] bg-[var(--home-background-elevated)]"><Image data-cms-section="about" data-cms-field="images.secondary" data-cms-image-url={cmsImage(publishedAbout, "secondary", cmsImage(publishedServices, "service.concept", services[2].image))} src={cmsImage(publishedAbout, "secondary", cmsImage(publishedServices, "service.concept", services[2].image))} alt="Chi tiết concept thời trang TLORA" fill sizes="(min-width: 1024px) 16vw, 34vw" quality={70} className="object-cover" /></div>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[var(--home-background-elevated)]"><Image data-cms-section="about" data-cms-field="images.primary" data-cms-image-url={cmsImage(publishedAbout, "primary", cmsImage(publishedServices, "service.beauty", services[1].image))} src={cmsImage(publishedAbout, "primary", cmsImage(publishedServices, "service.beauty", services[1].image))} alt="Chân dung beauty editorial tại Decaz Agency" fill sizes="(min-width: 1024px) 42vw, 90vw" quality={70} className="home-img-reveal object-cover" /></div>
+              <div className="absolute bottom-0 right-0 aspect-[3/4] w-[38%] overflow-hidden rounded-[18px] border-[6px] border-[var(--home-background-primary)] bg-[var(--home-background-elevated)]"><Image data-cms-section="about" data-cms-field="images.secondary" data-cms-image-url={cmsImage(publishedAbout, "secondary", cmsImage(publishedServices, "service.concept", services[2].image))} src={cmsImage(publishedAbout, "secondary", cmsImage(publishedServices, "service.concept", services[2].image))} alt="Chi tiết concept thời trang Decaz Agency" fill sizes="(min-width: 1024px) 16vw, 34vw" quality={70} className="object-cover" /></div>
             </div>
             <div data-reveal data-reveal-delay="120">
               <p data-cms-section="about" data-cms-field="text.eyebrow" className="home-eyebrow">{cmsText(publishedAbout, "eyebrow", "We don't just take photos")}</p>
-              <h2 data-cms-section="about" data-cms-field="title" className="home-editorial-title home-shine mt-5 max-w-[15ch] text-[clamp(2.4rem,9vw,4.4rem)] leading-[1.15]">{String(publishedAbout.title || "TLORA giữ buổi chụp riêng tư, rõ ràng và tôn trọng cá tính từng người")}</h2>
+              <h2 data-cms-section="about" data-cms-field="title" className="home-editorial-title home-shine mt-5 max-w-[15ch] text-[clamp(2.4rem,9vw,4.4rem)] leading-[1.15]">{String(publishedAbout.title || "Decaz Agency giữ buổi chụp riêng tư, rõ ràng và tôn trọng cá tính từng người")}</h2>
               <p data-cms-section="about" data-cms-field="description" className="mt-6 max-w-xl text-base leading-8 text-[var(--home-text-secondary)]">{String(publishedAbout.description || "Trải nghiệm nhiếp ảnh được thiết kế theo cá tính của từng khách hàng.")}</p>
               <div className="mt-10 grid gap-7 border-t border-white/10 pt-8 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 {whyCards.map(([title, description], index) => <article key={title}><span className="home-eyebrow">0{index + 1}</span><h3 data-cms-section="about" data-cms-field={`text.value.${index}.title`} className="mt-3 text-lg font-bold">{cmsText(publishedAbout, `value.${index}.title`, title)}</h3><p data-cms-section="about" data-cms-field={`text.value.${index}.description`} className="mt-2 text-sm leading-6 text-[var(--home-text-muted)]">{cmsText(publishedAbout, `value.${index}.description`, description)}</p></article>)}
@@ -346,7 +346,7 @@ export default async function HomePage() {
                 {getSectionText(publishedGallery.title, ["Album chọn lọc"], "NHỮNG CONCEPT TIÊU BIỂU")}
               </h2>
               <p data-cms-section="gallery" data-cms-field="description" className="mt-5 max-w-2xl text-base leading-7 text-[var(--home-text-secondary)] mx-auto text-center">
-                {getSectionText(publishedGallery.description, ["Sáu album concept tiêu biểu được tuyển chọn từ thư viện TLORA."], "Khám phá những concept được khách hàng yêu thích và đại diện cho ngôn ngữ hình ảnh của TLORA.")}
+                {getSectionText(publishedGallery.description, ["Sáu album concept tiêu biểu được tuyển chọn từ thư viện TLORA."], "Khám phá những concept được khách hàng yêu thích và đại diện cho ngôn ngữ hình ảnh của Decaz Agency.")}
               </p>
             </div>
             <MobileCarousel label="NHỮNG CONCEPT TIÊU BIỂU" className="mt-4 lg:mt-10 lg:grid-cols-3 lg:gap-7">
@@ -360,7 +360,7 @@ export default async function HomePage() {
         <section hidden={publishedSections.services?.isEnabled === false} id="dich-vu" data-cms-section-root="services" className="px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-36">
           <div className="mx-auto max-w-7xl">
             <div data-reveal className="mx-auto max-w-3xl text-center">
-              <p data-cms-section="services" data-cms-field="text.eyebrow" className="home-eyebrow block text-center uppercase">{cmsText(publishedServices, "eyebrow", "TLORA SERVICES")}</p>
+              <p data-cms-section="services" data-cms-field="text.eyebrow" className="home-eyebrow block text-center uppercase">{cmsText(publishedServices, "eyebrow", "DECAZ AGENCY SERVICES")}</p>
               <h2 data-cms-section="services" data-cms-field="title" className="home-editorial-title home-shine mt-4 text-[clamp(2.5rem,10vw,5rem)] leading-[1.15] text-center uppercase">
                 {getSectionText(publishedServices.title, ["Ba concept, một tiêu chuẩn giá trị", "Dịch vụ nổi bật"], "NGHỆ THUẬT CỦA SỰ CÁ NHÂN HÓA")}
               </h2>
@@ -368,7 +368,7 @@ export default async function HomePage() {
                 {getSectionText(publishedServices.description, ["Không có gói chụp đại trà. Mỗi dịch vụ được tính đúng theo công sức bỏ vào: tư vấn, set dựng, trang phục, ánh sáng và hậu kỳ."], "Từ ý tưởng, bối cảnh đến hậu kỳ, mọi chi tiết đều được thiết kế để kể câu chuyện của riêng bạn.")}
               </p>
             </div>
-            <MobileCarousel label="Dịch vụ TLORA" className="mt-4 lg:mt-12 lg:grid-cols-3 lg:gap-6">{services.map((service) => <ServiceSection key={service.id} service={service} content={publishedServices} />)}</MobileCarousel>
+            <MobileCarousel label="Dịch vụ Decaz Agency" className="mt-4 lg:mt-12 lg:grid-cols-3 lg:gap-6">{services.map((service) => <ServiceSection key={service.id} service={service} content={publishedServices} />)}</MobileCarousel>
           </div>
 
           <div className="mx-auto mt-24 max-w-7xl border-t border-white/10 pt-20 sm:mt-32 sm:pt-24">
@@ -416,9 +416,9 @@ export default async function HomePage() {
         <div aria-hidden="true" className="home-section-divider" />
         <section hidden={publishedSections.contact?.isEnabled === false} id="home-final-cta" data-cms-section-root="contact" className="px-5 pb-20 sm:px-8 sm:pb-28 lg:px-10 lg:pb-36">
           <div className="relative mx-auto min-h-[520px] max-w-7xl overflow-hidden rounded-[22px] border border-white/10 px-6 py-16 sm:px-10 lg:flex lg:items-center lg:px-16">
-            <Image data-cms-section="contact" data-cms-field="images.finalCta" data-cms-image-url={cmsImage(publishedContact, "finalCta", cmsImage(publishedServices, "service.sinh-nhat", services[0].image))} src={cmsImage(publishedContact, "finalCta", cmsImage(publishedServices, "service.sinh-nhat", services[0].image))} alt="Concept chân dung TLORA" fill sizes="100vw" quality={70} className="object-cover" />
+            <Image data-cms-section="contact" data-cms-field="images.finalCta" data-cms-image-url={cmsImage(publishedContact, "finalCta", cmsImage(publishedServices, "service.sinh-nhat", services[0].image))} src={cmsImage(publishedContact, "finalCta", cmsImage(publishedServices, "service.sinh-nhat", services[0].image))} alt="Concept chân dung Decaz Agency" fill sizes="100vw" quality={70} className="object-cover" />
             <div className="absolute inset-0 bg-linear-to-r from-[#08090b]/95 via-[#08090b]/78 to-[#08090b]/28" />
-            <div className="relative mx-auto max-w-3xl text-center"><p data-cms-section="contact" data-cms-field="text.eyebrow" className="home-eyebrow block text-center uppercase">{cmsText(publishedContact, "eyebrow", "CREATE YOUR STORY")}</p><h2 data-cms-section="contact" data-cms-field="title" className="home-editorial-title mt-5 text-[clamp(2.7rem,11vw,5.4rem)] leading-[1.15] text-center uppercase">{String(publishedContact.title || "Sẵn sàng có một bộ ảnh thể hiện đúng cá tính của bạn?")}</h2><p data-cms-section="contact" data-cms-field="description" className="mt-6 mx-auto max-w-xl text-base leading-7 text-[var(--home-text-secondary)] text-center">{String(publishedContact.description || "Xem giá chụp, chuẩn bị lịch trình và để TLORA lo phần concept. Bạn chỉ cần tới đúng giờ.")}</p><div className="mt-8 flex flex-col gap-3 justify-center min-[430px]:flex-row"><PillLink href="/bang-gia" tone="light"><span data-cms-section="contact" data-cms-field="text.cta.primary">{cmsText(publishedContact, "cta.primary", "Đặt lịch tư vấn")}</span><ArrowRight size={16} aria-hidden="true" /></PillLink><PillLink href="#dich-vu"><span data-cms-section="contact" data-cms-field="text.cta.secondary">{cmsText(publishedContact, "cta.secondary", "Xem lại 3 dịch vụ")}</span></PillLink></div></div>
+            <div className="relative mx-auto max-w-3xl text-center"><p data-cms-section="contact" data-cms-field="text.eyebrow" className="home-eyebrow block text-center uppercase">{cmsText(publishedContact, "eyebrow", "CREATE YOUR STORY")}</p><h2 data-cms-section="contact" data-cms-field="title" className="home-editorial-title mt-5 text-[clamp(2.7rem,11vw,5.4rem)] leading-[1.15] text-center uppercase">{String(publishedContact.title || "Sẵn sàng có một bộ ảnh thể hiện đúng cá tính của bạn?")}</h2><p data-cms-section="contact" data-cms-field="description" className="mt-6 mx-auto max-w-xl text-base leading-7 text-[var(--home-text-secondary)] text-center">{String(publishedContact.description || "Xem giá chụp, chuẩn bị lịch trình và để Decaz Agency lo phần concept. Bạn chỉ cần tới đúng giờ.")}</p><div className="mt-8 flex flex-col gap-3 justify-center min-[430px]:flex-row"><PillLink href="/bang-gia" tone="light"><span data-cms-section="contact" data-cms-field="text.cta.primary">{cmsText(publishedContact, "cta.primary", "Đặt lịch tư vấn")}</span><ArrowRight size={16} aria-hidden="true" /></PillLink><PillLink href="#dich-vu"><span data-cms-section="contact" data-cms-field="text.cta.secondary">{cmsText(publishedContact, "cta.secondary", "Xem lại 3 dịch vụ")}</span></PillLink></div></div>
           </div>
         </section>
       </div>
@@ -429,7 +429,7 @@ export default async function HomePage() {
 
 function ServiceSection({ service, content }: { service: (typeof services)[number]; content: Record<string, unknown> }) {
   return (
-    <article id={service.id} className="w-[86vw] max-w-[390px] shrink-0 snap-start overflow-hidden rounded-[20px] border border-white/10 bg-[var(--home-background-elevated)] lg:w-auto lg:max-w-none">
+    <article id={service.id} className="group/card w-[84vw] max-w-[390px] shrink-0 snap-center overflow-hidden rounded-[20px] border border-white/10 bg-[var(--home-background-elevated)] transition-colors hover:border-[#d8b766]/35 lg:w-auto lg:max-w-none">
       <div className="relative aspect-[4/5] overflow-hidden"><Image data-cms-section="services" data-cms-field={`images.service.${service.id}`} data-cms-image-url={cmsImage(content, `service.${service.id}`, service.image)} src={cmsImage(content, `service.${service.id}`, service.image)} alt={service.title} fill sizes="(min-width: 1024px) 31vw, 86vw" quality={70} className="object-cover transition duration-700 hover:scale-[1.025]" /><div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#08090b]/92 via-transparent to-transparent" /><span className="home-eyebrow absolute left-5 top-5">{service.index}</span><div className="absolute inset-x-0 bottom-0 p-5"><span data-cms-section="services" data-cms-field={`text.service.${service.id}.label`} className="home-eyebrow">{cmsText(content, `service.${service.id}.label`, service.label)}</span><h3 data-cms-section="services" data-cms-field={`text.service.${service.id}.title`} className="home-editorial-title mt-3 line-clamp-3 text-3xl leading-[1.15]">{cmsText(content, `service.${service.id}.title`, service.title)}</h3></div></div>
       <div className="p-5"><p data-cms-section="services" data-cms-field={`text.service.${service.id}.description`} className="line-clamp-3 text-sm leading-6 text-[var(--home-text-secondary)]">{cmsText(content, `service.${service.id}.description`, service.description)}</p><ul className="mt-5 space-y-2">{service.features.map((feature, index) => <li key={feature} className="flex gap-2 text-sm leading-6 text-[var(--home-text-secondary)]"><Check size={14} className="mt-1 shrink-0 text-[var(--home-accent-gold)]" aria-hidden="true" /><span data-cms-section="services" data-cms-field={`text.service.${service.id}.feature.${index}`}>{cmsText(content, `service.${service.id}.feature.${index}`, feature)}</span></li>)}</ul><div className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5"><div><span data-cms-section="services" data-cms-field={`text.service.${service.id}.payLabel`} className="text-xs text-[var(--home-text-muted)]">{cmsText(content, `service.${service.id}.payLabel`, "Bạn trả")}</span><p data-cms-section="services" data-cms-field={`text.service.${service.id}.price`} className="mt-1 text-xl font-bold text-[var(--home-accent-gold-light)]">{cmsText(content, `service.${service.id}.price`, service.price)}</p></div><Link href="/bang-gia" className="grid size-12 place-items-center rounded-md bg-[var(--home-accent-gold)] text-[var(--home-background-primary)]" aria-label={`Đặt lịch ${service.title}`}><ArrowUpRight size={19} aria-hidden="true" /></Link></div>
         <details className="group mt-5 border-t border-white/10 pt-1"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-bold focus-visible:outline-2 focus-visible:outline-[var(--home-accent-gold)]"><span data-cms-section="services" data-cms-field={`text.service.${service.id}.benefitsLabel`}>{cmsText(content, `service.${service.id}.benefitsLabel`, "Xem đầy đủ quyền lợi")}</span><span aria-hidden="true" className="text-xl font-light text-[var(--home-accent-gold)] transition group-open:rotate-45">+</span></summary><div className="pb-1"><p data-cms-section="services" data-cms-field={`text.service.${service.id}.who`} className="mb-5 text-sm leading-6 text-[var(--home-text-muted)]">{cmsText(content, `service.${service.id}.who`, service.who)}</p><Receipt service={service} content={content} /></div></details>
@@ -474,10 +474,10 @@ function PillLink({ href, children, tone = "ghost" }: { href: string; children: 
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-sm font-bold transition active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#f0d38a] ${
+      className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-sm font-bold transition active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#f0d38a] min-[430px]:w-auto ${
         tone === "light"
           ? "bg-[var(--home-accent-gold)] text-[var(--home-background-primary)] hover:bg-[var(--home-accent-gold-light)]"
-          : "border border-white/20 text-[var(--home-text-primary)] hover:border-[var(--home-border-subtle)] hover:text-[var(--home-accent-gold-light)]"
+          : "border border-white/20 bg-[#07080a]/45 text-[var(--home-text-primary)] backdrop-blur-md hover:border-[var(--home-border-subtle)] hover:text-[var(--home-accent-gold-light)]"
       }`}
     >
       {children}

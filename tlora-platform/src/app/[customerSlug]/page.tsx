@@ -22,11 +22,11 @@ export async function generateMetadata({
     const { query } = await scopedGalleryQuery(requestHeaders, customerSlug);
     const { data } = await query.select("customer_name,shoot_date").maybeSingle();
 
-    const title = data?.customer_name ? `Album ảnh ${data.customer_name}` : "Album ảnh TLORA Studio";
+    const title = data?.customer_name ? `Album ảnh ${data.customer_name}` : "Album ảnh Decaz Agency";
     const shootDate = data?.shoot_date ? new Date(data.shoot_date).toLocaleDateString("vi-VN") : null;
     const description = data?.customer_name
-      ? `Xem và chọn ảnh trong album của ${data.customer_name}${shootDate ? `, chụp ngày ${shootDate}` : ""} tại TLORA Studio.`
-      : "Cổng xem và chọn ảnh trực tuyến của khách hàng tại TLORA Studio.";
+      ? `Xem và chọn ảnh trong album của ${data.customer_name}${shootDate ? `, chụp ngày ${shootDate}` : ""} tại Decaz Agency.`
+      : "Cổng xem và chọn ảnh trực tuyến của khách hàng tại Decaz Agency.";
     return {
       title,
       description,
@@ -37,15 +37,15 @@ export async function generateMetadata({
         description,
         type: "website",
         url: pageUrl,
-        siteName: "TLORA Studio",
+        siteName: "Decaz Agency",
         locale: "vi_VN",
         images: [{ url: imageUrl, width: 1200, height: 630, alt: title, type: "image/png" }],
       },
       twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
     };
   } catch {
-    const title = "TLORA Studio Gallery";
-    const description = "Cổng xem và chọn ảnh trực tuyến của khách hàng tại TLORA Studio.";
+    const title = "Decaz Agency Gallery";
+    const description = "Cổng xem và chọn ảnh trực tuyến của khách hàng tại Decaz Agency.";
     return {
       title,
       description,
@@ -56,7 +56,7 @@ export async function generateMetadata({
         description,
         type: "website",
         url: pageUrl,
-        siteName: "TLORA Studio",
+        siteName: "Decaz Agency",
         locale: "vi_VN",
         images: [{ url: imageUrl, width: 1200, height: 630, alt: title, type: "image/png" }],
       },

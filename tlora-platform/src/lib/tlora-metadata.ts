@@ -15,7 +15,7 @@ export function buildTloraPageMetadata(meta: TloraPageMeta, canonicalPath: strin
     openGraph: {
       type: "website",
       locale: "vi_VN",
-      siteName: "TLORA Studio",
+      siteName: "Decaz Agency",
       url: canonicalPath,
       title: ogTitle || undefined,
       description: ogDescription || undefined,

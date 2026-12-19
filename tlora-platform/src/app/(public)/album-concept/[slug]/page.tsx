@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: PageProps<"/album-concept/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const album = (await listPublishedTloraConceptAlbums()).find((item) => item.slug === slug);
-  if (!album) return { title: "Album không tồn tại | TLORA Studio" };
-  const description = album.excerpt || `Xem trọn bộ ảnh ${album.title} tại TLORA Studio.`;
+  if (!album) return { title: "Album không tồn tại | Decaz Agency" };
+  const description = album.excerpt || `Xem trọn bộ ảnh ${album.title} tại Decaz Agency.`;
   return buildTloraPageMetadata({ title: album.title, description, ogImageUrl: album.coverImageUrl }, `/album-concept/${album.slug}`, { title: `${album.title} | Album Concept`, description });
 }
 

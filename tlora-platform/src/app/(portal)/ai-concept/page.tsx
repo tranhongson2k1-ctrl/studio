@@ -4,10 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "AI Concept",
-  description: "Tạo bản tham khảo concept 50.000đ/ảnh trước khi đặt lịch chụp chất lượng cao tại TLORA Studio.",
+  description: "Tạo bản tham khảo concept 50.000đ/ảnh trước khi đặt lịch chụp chất lượng cao tại Decaz Agency.",
   openGraph: {
     title: "AI Concept",
-    description: "Tạo bản tham khảo concept 50.000đ/ảnh trước khi đặt lịch chụp chất lượng cao tại TLORA Studio.",
+    description: "Tạo bản tham khảo concept 50.000đ/ảnh trước khi đặt lịch chụp chất lượng cao tại Decaz Agency.",
     images: ["/brand/tlora-logo.png"],
   },
 };

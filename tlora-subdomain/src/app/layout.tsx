@@ -21,30 +21,30 @@ const code = Google_Sans_Code({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "TLORA Studio | Chụp ảnh concept & album online",
-    template: "%s | TLORA Studio",
+    default: "Decaz Agency | Chụp ảnh concept & album online",
+    template: "%s | Decaz Agency",
   },
-  description: "TLORA Studio chụp ảnh concept cá nhân, quản lý album khách hàng và chọn ảnh online chuyên nghiệp.",
-  applicationName: "TLORA Studio",
+  description: "Decaz Agency chụp ảnh concept cá nhân, quản lý album khách hàng và chọn ảnh online chuyên nghiệp.",
+  applicationName: "Decaz Agency",
   alternates: { canonical: "/" },
   icons: {
     icon: [{ url: "/icon", sizes: "32x32", type: "image/png" }, { url: "/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "TLORA Studio | Chụp ảnh concept & album online",
-    description: "Chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng tại TLORA Studio.",
+    title: "Decaz Agency | Chụp ảnh concept & album online",
+    description: "Chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng tại Decaz Agency.",
     type: "website",
     url: "/",
-    siteName: "TLORA Studio",
+    siteName: "Decaz Agency",
     locale: "vi_VN",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "TLORA Studio — Chụp ảnh concept và album online" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Decaz Agency — Chụp ảnh concept và album online" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TLORA Studio | Chụp ảnh concept & album online",
-    description: "Chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng tại TLORA Studio.",
-    images: [{ url: "/opengraph-image", alt: "TLORA Studio — Chụp ảnh concept và album online" }],
+    title: "Decaz Agency | Chụp ảnh concept & album online",
+    description: "Chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng tại Decaz Agency.",
+    images: [{ url: "/opengraph-image", alt: "Decaz Agency — Chụp ảnh concept và album online" }],
   },
 };
 

@@ -58,7 +58,7 @@ export function HeroBannerSlideshow({ initialSlides, fallbackImage, imagePositio
           data-cms-image-url={src}
           data-cms-image-position={position}
           src={src}
-          alt={index === activeIndex ? "Banner TLORA Studio" : ""}
+          alt={index === activeIndex ? "Banner Decaz Agency" : ""}
           fill
           fetchPriority={index === 0 ? "high" : "low"}
           loading={index === 0 ? "eager" : "lazy"}

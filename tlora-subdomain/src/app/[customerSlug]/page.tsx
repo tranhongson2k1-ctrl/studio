@@ -20,8 +20,8 @@ export async function generateMetadata({
     const { query } = await scopedGalleryQuery(await headers(), customerSlug);
     const { data } = await query.select("customer_name").eq("share_token", token).maybeSingle();
 
-    const title = data?.customer_name ? `${data.customer_name} - TLORA Studio Gallery` : "TLORA Studio Gallery";
-    const description = data?.customer_name ? `Album ảnh cá nhân dành riêng cho ${data.customer_name} tại TLORA Studio.` : "Cổng xem và chọn ảnh trực tuyến của khách hàng tại TLORA Studio.";
+    const title = data?.customer_name ? `${data.customer_name} - Decaz Agency Gallery` : "Decaz Agency Gallery";
+    const description = data?.customer_name ? `Album ảnh cá nhân dành riêng cho ${data.customer_name} tại Decaz Agency.` : "Cổng xem và chọn ảnh trực tuyến của khách hàng tại Decaz Agency.";
 
     return {
       title,
@@ -34,8 +34,8 @@ export async function generateMetadata({
       },
     };
   } catch {
-    const title = "TLORA Studio Gallery";
-    const description = "Cổng xem và chọn ảnh trực tuyến của khách hàng tại TLORA Studio.";
+    const title = "Decaz Agency Gallery";
+    const description = "Cổng xem và chọn ảnh trực tuyến của khách hàng tại Decaz Agency.";
     return {
       title,
       description,

@@ -78,7 +78,7 @@ const readyConcepts = [
 
 const studioUpsell = [
   "AI giúp bạn nhìn nhanh mood ảnh, trang phục và background trước khi đặt lịch.",
-  "Buổi chụp thật tại TLORA cho ánh sáng, biểu cảm, dáng người và chất lượng file tốt hơn.",
+  "Buổi chụp thật tại Decaz Agency cho ánh sáng, biểu cảm, dáng người và chất lượng file tốt hơn.",
   "Ekip studio sẽ dùng concept bạn thích làm brief để setup set chụp chính xác hơn.",
 ];
 
@@ -349,7 +349,7 @@ function ConceptSidebar() {
             <Sparkles size={20} />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d8b766]">TLORA AI</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d8b766]">Decaz Agency AI</p>
             <h2 className="font-bold text-white">Concept</h2>
           </div>
         </div>

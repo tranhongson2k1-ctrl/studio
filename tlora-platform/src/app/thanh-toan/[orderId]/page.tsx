@@ -3,10 +3,10 @@ import { PaymentReceipt } from "@/components/payment-receipt";
 
 export const metadata: Metadata = {
   title: "Xác nhận thanh toán thành công",
-  description: "Biên nhận thanh toán dịch vụ hoặc đăng ký tài khoản TLORA Studio.",
+  description: "Biên nhận thanh toán dịch vụ hoặc đăng ký tài khoản Decaz Agency.",
   openGraph: {
     title: "Xác nhận thanh toán thành công",
-    description: "Biên nhận thanh toán dịch vụ hoặc đăng ký tài khoản TLORA Studio.",
+    description: "Biên nhận thanh toán dịch vụ hoặc đăng ký tài khoản Decaz Agency.",
     images: ["/brand/tlora-logo.png"],
   },
 };

@@ -15,12 +15,12 @@ export function PaymentReceipt({ orderId }: { orderId: string }) {
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
-  const info = receipt || { studio: "Studio của bạn", plan: "TLORA Platform", total: 0, domain: "Đang khởi tạo", username: "Đang khởi tạo", email: "", phone: "", address: "" };
+  const info = receipt || { studio: "Studio của bạn", plan: "Decaz Agency Platform", total: 0, domain: "Đang khởi tạo", username: "Đang khởi tạo", email: "", phone: "", address: "" };
   const websiteUrl = info.domain.includes(".") ? `https://${info.domain}` : "";
   const adminUrl = websiteUrl ? `${websiteUrl}/quan-tri` : "/dang-nhap";
   const industry = info.industry === "wedding" ? "Studio cưới / Wedding" : info.industry === "concept" ? "Studio concept / Concept" : "Chưa chọn";
   function downloadWebsiteInfo() {
-    const text = `TLORA STUDIO PLATFORM\nTHÔNG TIN WEBSITE & TÀI KHOẢN\n\nMã đơn: ${orderId}\nTrạng thái: Đã tiếp nhận thanh toán\n\nTHÔNG TIN STUDIO\nTên Studio: ${info.studio}\nNgười đại diện: ${info.representative || "-"}\nLĩnh vực/Giao diện: ${industry}\nGói: ${info.plan}\nEmail: ${info.email || "-"}\nSố điện thoại: ${info.phone || "-"}\nĐịa chỉ: ${info.address || "-"}\n\nWEBSITE & QUẢN TRỊ\nTên miền: ${info.domain}\nLink website: ${websiteUrl || "Đang khởi tạo"}\nLink trang quản trị: ${adminUrl}\nTên đăng nhập: ${info.username}\n\nTHANH TOÁN\nTổng thanh toán: ${money(info.total)}\n\nVui lòng lưu lại thông tin này. Sau khi SePay xác minh, bạn có thể đăng nhập bằng link quản trị ở trên.`;
+    const text = `DECAZ AGENCY PLATFORM\nTHÔNG TIN WEBSITE & TÀI KHOẢN\n\nMã đơn: ${orderId}\nTrạng thái: Đã tiếp nhận thanh toán\n\nTHÔNG TIN STUDIO\nTên Studio: ${info.studio}\nNgười đại diện: ${info.representative || "-"}\nLĩnh vực/Giao diện: ${industry}\nGói: ${info.plan}\nEmail: ${info.email || "-"}\nSố điện thoại: ${info.phone || "-"}\nĐịa chỉ: ${info.address || "-"}\n\nWEBSITE & QUẢN TRỊ\nTên miền: ${info.domain}\nLink website: ${websiteUrl || "Đang khởi tạo"}\nLink trang quản trị: ${adminUrl}\nTên đăng nhập: ${info.username}\n\nTHANH TOÁN\nTổng thanh toán: ${money(info.total)}\n\nVui lòng lưu lại thông tin này. Sau khi SePay xác minh, bạn có thể đăng nhập bằng link quản trị ở trên.`;
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = `thong-tin-website-${orderId}.txt`; link.click(); URL.revokeObjectURL(url);
   }
   const rows = [["Tên Studio", info.studio], ["Người đại diện", info.representative || "-"], ["Giao diện", industry], ["Gói đã chọn", info.plan], ["Email", info.email || "-"], ["Số điện thoại", info.phone || "-"], ["Địa chỉ", info.address || "-"], ["Tên miền", info.domain], ["Tên đăng nhập", info.username], ["Tổng thanh toán", money(info.total)]];

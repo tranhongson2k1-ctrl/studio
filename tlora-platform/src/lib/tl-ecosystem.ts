@@ -8,7 +8,7 @@ export const tlEcosystemBranches = [
     services: ["Kỷ yếu", "Phóng sự cưới", "Cưới truyền thống", "Event", "Tựu trường"],
   },
   {
-    name: "TLORA Studio",
+    name: "Decaz Agency",
     label: "Creative Studio",
     description: "Xây dựng hình ảnh cá nhân bằng concept riêng.",
     image: "/concept/concept-01.webp",

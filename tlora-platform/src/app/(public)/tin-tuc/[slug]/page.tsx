@@ -10,7 +10,7 @@ async function findPost(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await findPost(slug);
-  const title = post?.title || "Bài viết TLORA";
+  const title = post?.title || "Bài viết Decaz Agency";
   const description = post?.excerpt || "Gợi ý và cảm hứng giúp bạn chuẩn bị tốt hơn cho bộ ảnh concept của mình.";
   return {
     title,
@@ -26,7 +26,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8b766]">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("vi-VN") : "TLORA Studio"}</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8b766]">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("vi-VN") : "Decaz Agency"}</p>
       <h1 className="mt-4 text-4xl font-extrabold leading-tight text-white md:text-5xl">{post.title}</h1>
       {post.excerpt && <p className="mt-5 text-lg leading-8 text-zinc-400">{post.excerpt}</p>}
       {post.coverImageUrl && <div className="mt-8 aspect-video rounded-xl bg-zinc-900" style={{ backgroundImage: `url(${post.coverImageUrl})`, backgroundPosition: "center", backgroundSize: "cover" }} />}

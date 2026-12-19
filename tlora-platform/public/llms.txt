@@ -1,6 +1,6 @@
-# TLORA Studio
+# Decaz Agency
 
-TLORA Studio là nền tảng chụp ảnh concept, quản lý album khách hàng và chọn ảnh trực tuyến tại Việt Nam.
+Decaz Agency là nền tảng chụp ảnh concept, quản lý album khách hàng và chọn ảnh trực tuyến tại Việt Nam.
 
 ## Nội dung chính
 
@@ -14,4 +14,4 @@ TLORA Studio là nền tảng chụp ảnh concept, quản lý album khách hàn
 
 ## Liên hệ
 
-Thông tin liên hệ chính thức được công bố trên website TLORA Studio.
+Thông tin liên hệ chính thức được công bố trên website Decaz Agency.

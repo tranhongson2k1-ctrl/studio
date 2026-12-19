@@ -94,10 +94,10 @@ export function AdminStudioWorkspace({
   ), [editRequests, galleries, tenantMode]);
   const cmsPanel = useMemo(() => (
     <section className="rounded-xl border border-[#2a2722] bg-[#101115] p-6 text-[#f8f5ee]">
-      <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">TLORA First-party CMS</p>
-      <h1 className="mt-2 text-3xl font-extrabold">CMS website TLORA đã được tách riêng</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-[#cbc0b0]">Quản lý trang, live preview, bài viết, danh mục, media, menu, thiết lập và lịch sử xuất bản trong namespace TLORA riêng. Studio tenant không thể truy cập khu vực này.</p>
-      <Link href="/admin/tlora" prefetch className="mt-6 inline-flex min-h-11 items-center rounded-md bg-[#d8b766] px-5 text-sm font-bold text-[#07080a] hover:bg-[#f3d88e]">Mở TLORA CMS</Link>
+      <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d8b766]">Decaz Agency CMS</p>
+      <h1 className="mt-2 text-3xl font-extrabold">CMS website Decaz Agency đã được tách riêng</h1>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-[#cbc0b0]">Quản lý trang, live preview, bài viết, danh mục, media, menu, thiết lập và lịch sử xuất bản trong khu vực quản trị Decaz Agency riêng. Studio tenant không thể truy cập khu vực này.</p>
+      <Link href="/admin/tlora" prefetch className="mt-6 inline-flex min-h-11 items-center rounded-md bg-[#d8b766] px-5 text-sm font-bold text-[#07080a] hover:bg-[#f3d88e]">Mở Decaz Agency CMS</Link>
     </section>
   ), []);
 
@@ -106,9 +106,9 @@ export function AdminStudioWorkspace({
       <div className="grid lg:grid-cols-[272px_minmax(0,1fr)]">
         <aside className="border-r border-[#2a2722] bg-[#07080a] px-4 py-5 text-[#f8f5ee] lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col">
           <div className="flex items-center gap-3 border-b border-white/10 px-2 pb-5">
-            <Image src="/brand/tlora-logo.png" alt="TLORA Studio" width={1536} height={1024} className="h-11 w-auto object-contain" />
+            <Image src="/brand/tlora-logo.png" alt="Decaz Agency" width={1536} height={1024} className="h-11 w-auto object-contain" />
             <div>
-              <p className="font-heading text-base font-bold">{studioName || "TLORA Admin"}</p>
+              <p className="font-heading text-base font-bold">{studioName || "Decaz Agency Admin"}</p>
               <p className="text-xs text-[#8c8174]">{studioName ? "Không gian quản trị" : "Website Studio CMS"}</p>
             </div>
           </div>
@@ -139,7 +139,7 @@ export function AdminStudioWorkspace({
             <div className="flex items-center gap-3 rounded-lg bg-white/[.04] p-3">
               <span className="grid size-9 place-items-center rounded-full bg-[#1c1813] text-sm font-extrabold text-[#d8b766]">{(studioName || "T").slice(0, 1).toUpperCase()}</span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold">{studioName || "TLORA Studio"}</p>
+                <p className="truncate text-sm font-bold">{studioName || "Decaz Agency"}</p>
                 <p className="text-xs text-[#8c8174]">Quản trị viên</p>
               </div>
             </div>
@@ -225,7 +225,7 @@ function DashboardView({
           </a>
         </div>
         <div className="border-t border-white/10 bg-[#14110f] px-6 py-3 text-xs text-[#8c8174]">
-          {studioSlug || "TLORA"} · {setupCompleted ? "Đang hoạt động" : "Chưa xuất bản"}
+          {studioSlug || "Decaz Agency"} · {setupCompleted ? "Đang hoạt động" : "Chưa xuất bản"}
         </div>
       </section>
 
@@ -789,7 +789,7 @@ function PaymentSettingsView() {
     } finally { setSaving(false); }
   }
 
-  return <div className="max-w-3xl space-y-5"><HeaderCard title="Cài đặt thanh toán" description="Thông tin này được dùng để tạo mã VietQR động ở trang đăng ký TLORA Studio Platform." action="VietQR Banking" /><form onSubmit={saveSettings} className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm"><div className="flex items-start gap-3 rounded-md border border-sky-100 bg-sky-50 p-4 text-sm leading-6 text-sky-900"><Landmark className="mt-0.5 shrink-0" size={18} /><p>Chọn ngân hàng Việt Nam để tự điền tên và BIN. API key VietQR được bảo mật trong biến môi trường máy chủ, không nhập tại đây.</p></div><div className="mt-6 grid gap-5 sm:grid-cols-2"><label className="block text-sm font-semibold text-zinc-800 sm:col-span-2">Ngân hàng Việt Nam *<select value={form.bank_bin} onChange={(event) => { const bank = banks.find((item) => item.bin === event.target.value); if (bank) setForm((current) => ({ ...current, bank_bin: bank.bin, bank_name: bank.name })); }} disabled={loading || banks.length === 0} required className="mt-2 min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm font-normal outline-none transition focus:border-zinc-950 focus:ring-2 focus:ring-zinc-200 disabled:bg-zinc-100"><option value="">{banks.length ? "Chọn ngân hàng nhận tiền" : "Đang tải danh sách ngân hàng..."}</option>{banks.map((bank) => <option key={bank.id} value={bank.bin}>{bank.shortName} — {bank.bin}</option>)}</select></label><PaymentInput label="Tên ngân hàng *" placeholder="Tự động điền sau khi chọn" value={form.bank_name} onChange={(value) => setForm((current) => ({ ...current, bank_name: value }))} disabled={loading} /><PaymentInput label="Mã BIN ngân hàng *" placeholder="Tự động điền sau khi chọn" value={form.bank_bin} onChange={(value) => setForm((current) => ({ ...current, bank_bin: value.replace(/\D/g, "") }))} disabled={loading} inputMode="numeric" /><PaymentInput label="Số tài khoản *" placeholder="0123456789" value={form.account_number} onChange={(value) => setForm((current) => ({ ...current, account_number: value.replace(/\s/g, "") }))} disabled={loading} inputMode="numeric" /><PaymentInput label="Tên chủ tài khoản *" placeholder="NGUYEN VAN A" value={form.account_name} onChange={(value) => setForm((current) => ({ ...current, account_name: value.toUpperCase() }))} disabled={loading} /></div>{message && <p className={`mt-5 rounded-md p-3 text-sm font-medium ${message.startsWith("Đã lưu") ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>{message}</p>}<button type="submit" disabled={loading || saving} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"><Save size={16} />{saving ? "Đang lưu..." : "Lưu thông tin nhận tiền"}</button></form></div>;
+  return <div className="max-w-3xl space-y-5"><HeaderCard title="Cài đặt thanh toán" description="Thông tin này được dùng để tạo mã VietQR động ở trang đăng ký Decaz Agency Platform." action="VietQR Banking" /><form onSubmit={saveSettings} className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm"><div className="flex items-start gap-3 rounded-md border border-sky-100 bg-sky-50 p-4 text-sm leading-6 text-sky-900"><Landmark className="mt-0.5 shrink-0" size={18} /><p>Chọn ngân hàng Việt Nam để tự điền tên và BIN. API key VietQR được bảo mật trong biến môi trường máy chủ, không nhập tại đây.</p></div><div className="mt-6 grid gap-5 sm:grid-cols-2"><label className="block text-sm font-semibold text-zinc-800 sm:col-span-2">Ngân hàng Việt Nam *<select value={form.bank_bin} onChange={(event) => { const bank = banks.find((item) => item.bin === event.target.value); if (bank) setForm((current) => ({ ...current, bank_bin: bank.bin, bank_name: bank.name })); }} disabled={loading || banks.length === 0} required className="mt-2 min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm font-normal outline-none transition focus:border-zinc-950 focus:ring-2 focus:ring-zinc-200 disabled:bg-zinc-100"><option value="">{banks.length ? "Chọn ngân hàng nhận tiền" : "Đang tải danh sách ngân hàng..."}</option>{banks.map((bank) => <option key={bank.id} value={bank.bin}>{bank.shortName} — {bank.bin}</option>)}</select></label><PaymentInput label="Tên ngân hàng *" placeholder="Tự động điền sau khi chọn" value={form.bank_name} onChange={(value) => setForm((current) => ({ ...current, bank_name: value }))} disabled={loading} /><PaymentInput label="Mã BIN ngân hàng *" placeholder="Tự động điền sau khi chọn" value={form.bank_bin} onChange={(value) => setForm((current) => ({ ...current, bank_bin: value.replace(/\D/g, "") }))} disabled={loading} inputMode="numeric" /><PaymentInput label="Số tài khoản *" placeholder="0123456789" value={form.account_number} onChange={(value) => setForm((current) => ({ ...current, account_number: value.replace(/\s/g, "") }))} disabled={loading} inputMode="numeric" /><PaymentInput label="Tên chủ tài khoản *" placeholder="NGUYEN VAN A" value={form.account_name} onChange={(value) => setForm((current) => ({ ...current, account_name: value.toUpperCase() }))} disabled={loading} /></div>{message && <p className={`mt-5 rounded-md p-3 text-sm font-medium ${message.startsWith("Đã lưu") ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>{message}</p>}<button type="submit" disabled={loading || saving} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-zinc-950 px-5 text-sm font-bold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"><Save size={16} />{saving ? "Đang lưu..." : "Lưu thông tin nhận tiền"}</button></form></div>;
 }
 
 function PaymentInput({ label, placeholder, value, onChange, disabled, inputMode }: { label: string; placeholder: string; value: string; onChange: (value: string) => void; disabled: boolean; inputMode?: "numeric" }) {

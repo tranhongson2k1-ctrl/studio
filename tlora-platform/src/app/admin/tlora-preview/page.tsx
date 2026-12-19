@@ -6,8 +6,8 @@ import { getTloraCmsPage, listTloraCmsPages } from "@/repositories/tlora/cms-rep
 import { listTloraMedia } from "@/repositories/tlora/media-repository";
 
 export const metadata: Metadata = {
-  title: "Trình chỉnh sửa website TLORA",
-  description: "Chỉnh sửa trực tiếp nội dung và metadata của website TLORA.",
+  title: "Trình chỉnh sửa website Decaz Agency",
+  description: "Chỉnh sửa trực tiếp nội dung và metadata của website Decaz Agency.",
 };
 export const dynamic = "force-dynamic";
 

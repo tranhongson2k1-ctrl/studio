@@ -152,7 +152,7 @@ export function TloraMediaManager({ initialMedia }: { initialMedia: TloraCmsMedi
     <main className="min-h-screen bg-[#f4f4f2] p-4 text-zinc-950 sm:p-6 lg:p-8">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.14em] text-[#a57f2c]">TLORA assets</p>
+          <p className="text-xs font-bold uppercase tracking-[.14em] text-[#a57f2c]">Decaz Agency assets</p>
           <h1 className="mt-2 text-3xl font-extrabold">Media Library</h1>
           <p className="mt-2 text-sm text-zinc-600">Ảnh được tự động thu về tối đa 1920px, chuyển WebP và giữ nguyên tỷ lệ khi hiển thị.</p>
         </div>

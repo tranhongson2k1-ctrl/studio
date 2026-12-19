@@ -45,7 +45,7 @@ export function TloraSettingsManager({ initialSettings }: { initialSettings: Tlo
 
   return (
     <main className="min-h-screen bg-[#f4f4f2] p-4 text-zinc-950 sm:p-6 lg:p-8">
-      <p className="text-xs font-bold uppercase tracking-[.14em] text-[#a57f2c]">Brand & SEO</p><h1 className="mt-2 text-3xl font-extrabold">Thiết lập TLORA</h1>
+      <p className="text-xs font-bold uppercase tracking-[.14em] text-[#a57f2c]">Brand & SEO</p><h1 className="mt-2 text-3xl font-extrabold">Thiết lập Decaz Agency</h1>
       <section className="mt-6 max-w-4xl rounded-xl border border-zinc-200 bg-white p-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Tên website" value={settings.siteName} onChange={(siteName) => setSettings((current) => ({ ...current, siteName }))} />

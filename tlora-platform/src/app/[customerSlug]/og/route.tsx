@@ -65,7 +65,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ cust
       {/* @ts-expect-error ImageResponse supports ArrayBuffer and Uint8Array image sources. */}
       <img src={image} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "52px 64px", color: "#f8f5ee", background: "linear-gradient(to bottom, transparent 42%, rgba(7,8,10,0.92) 100%)" }}>
-        <div style={{ color: "#d8b766", fontSize: 25, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" }}>TLORA Studio · Album ảnh</div>
+        <div style={{ color: "#d8b766", fontSize: 25, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" }}>Decaz Agency · Album ảnh</div>
         <div style={{ marginTop: 12, fontSize: 58, fontWeight: 800, lineHeight: 1.05 }}>{customerName}</div>
       </div>
     </div>,

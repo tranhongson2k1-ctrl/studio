@@ -80,17 +80,17 @@ export function ConceptAlbumsView({ albums, categories }: { albums: TloraConcept
 
   return (
     <>
-      <section className="mb-8 rounded-xl border border-white/10 bg-[#101115] p-4 sm:p-5" aria-label="Tìm và lọc album">
+      <section className="mb-6 rounded-2xl border border-[#2a2722] bg-[#101115] p-3.5 sm:mb-8 sm:p-5" aria-label="Tìm và lọc album">
         <label className="relative block">
           <span className="sr-only">Tìm kiếm album theo tên, tag hoặc danh mục</span>
-          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8c8174]" size={20} aria-hidden="true" />
-          <input value={query} onChange={(event) => search(event.target.value)} placeholder="Tìm sinh nhật, birthday, gia đình, cưới..." className="min-h-13 w-full rounded-lg border border-white/10 bg-[#07080a] py-3 pl-12 pr-12 text-base text-[#f8f5ee] outline-none transition placeholder:text-[#8c8174] focus:border-[#d8b766] focus:ring-2 focus:ring-[#d8b766]/15" autoComplete="off" />
-          {query && <button type="button" onClick={() => search("")} aria-label="Xoá nội dung tìm kiếm" className="absolute right-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-md text-[#8c8174] hover:bg-white/5 hover:text-white"><X size={17} /></button>}
+          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8c8174]" size={19} aria-hidden="true" />
+          <input value={query} onChange={(event) => search(event.target.value)} placeholder="Tìm sinh nhật, birthday, gia đình, cưới..." className="min-h-12 w-full rounded-xl border border-white/10 bg-[#07080a] py-2.5 pl-11 pr-11 text-base text-[#f8f5ee] outline-none transition placeholder:text-[#8c8174] focus:border-[#d8b766] focus:ring-2 focus:ring-[#d8b766]/15" autoComplete="off" />
+          {query && <button type="button" onClick={() => search("")} aria-label="Xoá nội dung tìm kiếm" className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-[#8c8174] hover:bg-white/5 hover:text-white"><X size={17} /></button>}
         </label>
-        {suggestions.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs text-[#8c8174]">Gợi ý:</span>{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => search(suggestion)} className="rounded-full border border-[#d8b766]/30 px-3 py-1.5 text-xs font-bold text-[#f3d88e] hover:border-[#d8b766]">{suggestion}</button>)}</div>}
+        {suggestions.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs text-[#8c8174]">Gợi ý:</span>{suggestions.map((suggestion) => <button key={suggestion} type="button" onClick={() => search(suggestion)} className="rounded-full border border-[#d8b766]/30 bg-[#d8b766]/10 px-3 py-1.5 text-xs font-bold text-[#f3d88e] transition hover:border-[#d8b766]">{suggestion}</button>)}</div>}
       </section>
 
-      <div className="mb-8 flex gap-2 overflow-x-auto pb-2" aria-label="Lọc album theo danh mục">
+      <div className="no-scrollbar -mx-4 mb-6 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-8 sm:flex-wrap sm:px-0" aria-label="Lọc album theo danh mục">
         <FilterButton active={category === "all"} onClick={() => chooseCategory("all")}>Tất cả <span>{albums.length}</span></FilterButton>
         {availableCategories.map((item) => <FilterButton key={item.id} active={category === item.slug} onClick={() => chooseCategory(item.slug)}>{item.name} <span>{item.publicCount}</span></FilterButton>)}
       </div>
@@ -105,5 +105,5 @@ export function ConceptAlbumsView({ albums, categories }: { albums: TloraConcept
 }
 
 function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" onClick={onClick} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-bold transition ${active ? "border-[#d8b766] bg-[#d8b766] text-[#07080a]" : "border-white/15 bg-white/[.03] text-[#cbc0b0] hover:border-[#d8b766]/60 hover:text-white"} [&_span]:text-xs [&_span]:opacity-70`}>{children}</button>;
+  return <button type="button" onClick={onClick} className={`inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border px-4 text-sm font-bold transition active:scale-[.96] ${active ? "border-[#d8b766] bg-[#d8b766] text-[#07080a] shadow-[0_4px_16px_rgba(216,183,102,.25)]" : "border-white/12 bg-[#101115] text-[#cbc0b0] hover:border-[#d8b766]/60 hover:text-white"} [&_span]:text-xs [&_span]:opacity-70`}>{children}</button>;
 }

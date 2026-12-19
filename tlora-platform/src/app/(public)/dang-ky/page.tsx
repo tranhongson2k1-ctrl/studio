@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Khởi tạo TLORA Studio OS",
-  description: "Đăng ký TLORA Studio OS — tlora-studio-os: Website, quản lý ảnh, chọn ảnh online và Cloud Storage dành riêng cho studio ảnh.",
+  title: "Khởi tạo Decaz Agency OS",
+  description: "Đăng ký Decaz Agency OS — decaz-agency-os: Website, quản lý ảnh, chọn ảnh online và Cloud Storage dành riêng cho studio ảnh.",
   openGraph: {
-    title: "Khởi tạo TLORA Studio OS",
-    description: "Đăng ký TLORA Studio OS — tlora-studio-os: Website, quản lý ảnh, chọn ảnh online và Cloud Storage dành riêng cho studio ảnh.",
+    title: "Khởi tạo Decaz Agency OS",
+    description: "Đăng ký Decaz Agency OS — decaz-agency-os: Website, quản lý ảnh, chọn ảnh online và Cloud Storage dành riêng cho studio ảnh.",
     images: ["/brand/tlora-logo.png"],
   },
 };

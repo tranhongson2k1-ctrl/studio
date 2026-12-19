@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TLORA Studio — Chụp ảnh concept & album online",
-    short_name: "TLORA Studio",
+    name: "Decaz Agency — Chụp ảnh concept & album online",
+    short_name: "Decaz Agency",
     description: "Chụp ảnh concept cá nhân, chọn ảnh online và quản lý album riêng.",
     start_url: "/",
     display: "standalone",

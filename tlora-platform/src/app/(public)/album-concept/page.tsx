@@ -6,7 +6,7 @@ import { getPublishedTloraPageMeta, getPublishedTloraSection } from "@/repositor
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = await getPublishedTloraPageMeta("albums");
-  return buildTloraPageMetadata(meta, "/album-concept", { title: "Album Concept | TLORA Studio", description: "Khám phá các album concept tiêu biểu và đăng ký tư vấn." });
+  return buildTloraPageMetadata(meta, "/album-concept", { title: "Album Concept | Decaz Agency", description: "Khám phá các album concept tiêu biểu và đăng ký tư vấn." });
 }
 
 export const dynamic = "force-dynamic";

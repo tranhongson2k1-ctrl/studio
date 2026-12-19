@@ -16,7 +16,7 @@ export type TloraSiteSettings = {
 };
 
 const defaults: TloraSiteSettings = {
-  siteName: "TLORA Studio",
+  siteName: "Decaz Agency",
   description: "",
   phone: "",
   email: "",
