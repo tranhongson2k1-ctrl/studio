@@ -124,9 +124,8 @@ export function SiteHeader({ navItems = defaultNav, contact, rentalEnabled = tru
     <ContactDock contact={contact} />
     <nav
       id="mobile-site-navigation"
-      className="fixed inset-x-3 bottom-3 z-[60] overflow-hidden rounded-2xl border border-white/12 bg-[#101115]/92 px-1.5 pt-1.5 text-[#cbc0b0] shadow-[0_14px_44px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-2xl lg:hidden"
+      className="fixed inset-x-3 bottom-3 z-[60] grid overflow-hidden rounded-2xl border border-white/12 bg-[#101115]/92 px-1.5 pt-1.5 text-[#cbc0b0] shadow-[0_14px_44px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-2xl lg:hidden"
       style={{
-        display: "grid",
         gridTemplateColumns: `repeat(${Math.max(1, mobileNavItems.length)}, minmax(0, 1fr))`,
         paddingBottom: "max(6px, env(safe-area-inset-bottom))",
       }}
